@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>We Learn It — Practice. Test. Improve.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101B33;
+    --ink-soft:#1E2F52;
+    --paper:#F8F4E8;
+    --paper-raised:#FFFFFF;
+    --rule:#DCD5C0;
+    --gold:#3E92C9;
+    --gold-deep:#2D6E9E;
+    --gold-pale:#DCEEFA;
+    --slate:#2E4870;
+    --slate-soft:#4A6693;
+    --good:#2E5D45;
+    --good-bg:#E6EFE8;
+    --bad:#7A2E2E;
+    --bad-bg:#F1E3E1;
+    --muted:#827C6B;
+    --muted-bg:#EAE6D9;
+    --text:#1C1C1A;
+    --text-dim:#5C5848;
+    --heading:#101B33;
+    --chat-grad-a:#3E92C9;
+    --chat-grad-b:#FF7A1F;
+    --radius-s:3px;
+    --radius-m:6px;
+    --font-head:'Playfair Display', serif;
+    --font-serif:'Source Serif 4', Georgia, serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  /* Dark theme — black background, orange text. Applies when explicitly selected ... */
+  :root[data-theme="dark"]{
+    --ink:#000000;
+    --ink-soft:#1A1A1A;
+    --paper:#000000;
+    --paper-raised:#141414;
+    --rule:#332A1F;
+    --gold:#FF8C32;
+    --gold-deep:#CC6A1F;
+    --gold-pale:#FFD9B3;
+    --slate:#E8743B;
+    --slate-soft:#FF9466;
+    --good:#4CAF6D;
+    --good-bg:#122118;
+    --bad:#E5484D;
+    --bad-bg:#2A1412;
+    --muted:#9C8F7A;
+    --muted-bg:#201C16;
+    --text:#FF9F40;
+    --text-dim:#C97A33;
+    --heading:#FF9F40;
+    --chat-grad-a:#FFC94B;
+    --chat-grad-b:#FF7A1F;
+  }
+  /* ... or when "Auto" is selected and the OS/browser prefers dark */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]):not([data-theme="dark"]){
+      --ink:#000000;
+      --ink-soft:#1A1A1A;
+      --paper:#000000;
+      --paper-raised:#141414;
+      --rule:#332A1F;
+      --gold:#FF8C32;
+      --gold-deep:#CC6A1F;
+      --gold-pale:#FFD9B3;
+      --slate:#E8743B;
+      --slate-soft:#FF9466;
+      --good:#4CAF6D;
+      --good-bg:#122118;
+      --bad:#E5484D;
+      --bad-bg:#2A1412;
+      --muted:#9C8F7A;
+      --muted-bg:#201C16;
+      --text:#FF9F40;
+      --text-dim:#C97A33;
+      --heading:#FF9F40;
+      --chat-grad-a:#FFC94B;
+      --chat-grad-b:#FF7A1F;
+    }
+  }
+  body{transition:background-color .2s ease, color .2s ease;}
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--text);
+    font-family:var(--font-body);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0; height:4px;
+    background:linear-gradient(to right, var(--ink) 0%, var(--gold) 50%, var(--ink) 100%);
+    pointer-events:none;
+    z-index:5;
+  }
+  #app{position:relative; z-index:1;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  :focus-visible{outline:3px solid var(--slate); outline-offset:2px;}
+
+  .shell{max-width:1120px; margin:0 auto; padding:0 28px 80px;}
+  .topbar{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    padding:18px 28px; border-bottom:1px solid var(--rule);
+    max-width:1120px; margin:0 auto;
+    position:sticky; top:0; z-index:40; background:var(--paper);
+  }
+  .topbar-left{display:flex; align-items:center; gap:16px;}
+  .topbar-right{display:flex; align-items:center; gap:10px;}
+  .refresh-btn{
+    display:flex; align-items:center; justify-content:center; width:34px; height:34px;
+    border-radius:50%; border:1px solid var(--rule); background:var(--paper-raised); color:var(--text-dim);
+    cursor:pointer; transition:color .15s ease, border-color .15s ease, transform .5s ease;
+  }
+  .refresh-btn:hover{color:var(--gold); border-color:var(--gold);}
+  .refresh-btn.spin svg{animation:refreshSpin .6s linear;}
+  @keyframes refreshSpin{ from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+  .theme-switch{
+    display:flex; align-items:center; gap:6px; background:var(--muted-bg); border:none; cursor:pointer;
+    padding:8px 13px; border-radius:999px; font-size:12px; font-weight:600; color:var(--gold); font-family:inherit;
+    transition:background .15s ease, color .15s ease;
+  }
+  .theme-switch svg{flex-shrink:0;}
+  .theme-switch span{display:none;}
+  .theme-switch:hover{background:var(--paper-raised); box-shadow:0 1px 3px rgba(0,0,0,0.12);}
+  @media (min-width:560px){ .theme-switch span{display:inline;} }
+  .brand{display:flex; align-items:center; gap:12px; cursor:pointer; background:none; border:none;}
+  .brand-mark{
+    width:42px; height:42px; border-radius:50%;
+    background:linear-gradient(135deg, var(--chat-grad-a), var(--chat-grad-b)); border:1.5px solid var(--gold-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-head); font-weight:700; font-size:16px; color:var(--ink);
+    flex-shrink:0;
+  }
+  .brand-name{font-family:var(--font-head); font-weight:700; font-size:23px; letter-spacing:0.2px; color:var(--heading);}
+  .brand-tag{font-size:12px; color:var(--text-dim); display:none;}
+
+  /* Hamburger menu (top left) */
+  .menu-wrap{position:relative;}
+  .menu-btn{
+    width:42px; height:42px; border:1px solid var(--rule); background:var(--paper-raised);
+    border-radius:var(--radius-s); cursor:pointer; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:5px; transition:border-color .15s ease;
+  }
+  .menu-btn:hover{border-color:var(--gold);}
+  .menu-btn span{display:block; width:18px; height:2px; background:linear-gradient(90deg, var(--chat-grad-a), var(--chat-grad-b)); transition:transform .2s ease, opacity .2s ease;}
+  .menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .menu-btn.open span:nth-child(2){opacity:0;}
+  .menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .menu-overlay{position:fixed; inset:0; z-index:9;}
+  .menu-dropdown{
+    position:absolute; top:calc(100% + 10px); left:0; z-index:10;
+    background:var(--paper-raised); border:1px solid var(--rule); border-top:3px solid var(--gold);
+    border-radius:var(--radius-s); box-shadow:0 10px 28px rgba(16,27,51,0.16);
+    display:flex; flex-direction:column; min-width:190px; padding:6px; gap:2px;
+  }
+  .menu-item{
+    padding:11px 16px; border:none; background:none; cursor:pointer; text-align:left;
+    font-size:14px; font-weight:600; color:#F2811D; border-radius:var(--radius-s);
+    transition:background .15s ease; letter-spacing:.01em;
+  }
+  .menu-item:hover{background:var(--muted-bg);}
+  .menu-item.active{background:var(--ink); color:#F2811D;}
+
+  /* Hero */
+  .hero{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:36px;
+    padding:48px 0 36px; border-bottom:1px solid var(--rule);
+    align-items:center;
+    animation:heroRise .5s ease both;
+  }
+  @keyframes heroRise{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  .btn-arrow{flex-shrink:0; transition:transform .15s ease;}
+  .btn:hover .btn-arrow{transform:translateX(3px);}
+  .hero h1{
+    font-family:var(--font-head); font-size:clamp(13px, 3.9vw, 40px); line-height:1.15; margin:0 0 14px; font-weight:700;
+    white-space:nowrap;
+  }
+  .hero p.lede{font-size:clamp(11px, 3.6vw, 16.5px); color:var(--text-dim); margin:0 0 22px; line-height:1.55; white-space:nowrap;}
+  .hero{overflow-x:hidden;}
+  .resume-card{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    background:var(--paper-raised); border:1px solid var(--rule); border-left:3px solid var(--gold);
+    border-radius:var(--radius-s); box-shadow:0 1px 3px rgba(16,27,51,0.06);
+    padding:16px 20px; margin-bottom:10px;
+  }
+  .resume-card .label{font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--text-dim); margin-bottom:4px;}
+  .resume-card .name{font-weight:700; font-size:16px; font-family:var(--font-head);}
+  .stat-panel{
+    background:var(--ink); color:var(--paper); border-radius:var(--radius-m);
+    padding:28px 30px; display:grid; grid-template-columns:1fr 1fr; gap:24px;
+    border:1px solid var(--gold-deep);
+  }
+  .stat-panel .num{font-family:var(--font-mono); font-size:30px; font-weight:600; color:var(--gold);}
+  .stat-panel .lbl{font-size:12px; color:rgba(241,231,204,0.75); margin-top:4px; letter-spacing:.02em;}
+  .plan-progress-track{height:10px; border-radius:999px; background:var(--muted-bg); overflow:hidden;}
+  .plan-progress-fill{height:100%; background:linear-gradient(90deg, var(--gold-deep), var(--gold)); border-radius:999px; transition:width .4s ease;}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:none;
+    font-weight:600; font-size:14px; border-radius:var(--radius-s); padding:11px 22px;
+    transition:transform .08s ease, box-shadow .15s ease, background .15s ease;
+    letter-spacing:.01em;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--gold); color:#fff; box-shadow:0 2px 0 var(--gold-deep);}
+  .btn-primary:hover{box-shadow:0 3px 0 var(--gold-deep); background:#C1A050;}
+  .btn-dark{background:var(--ink); color:var(--gold-pale);}
+  .btn-dark:hover{background:var(--ink-soft);}
+  .btn-outline{background:transparent; color:var(--heading); border:1.5px solid var(--heading);}
+  .btn-outline:hover{background:var(--muted-bg);}
+  .btn-sm{padding:7px 16px; font-size:12.5px;}
+  .btn:disabled{opacity:.45; cursor:not-allowed;}
+
+  h2.section-head{font-family:var(--font-head); font-size:27px; letter-spacing:-0.2px; margin:44px 0 18px; font-weight:700; color:var(--heading);}
+  .section-sub{color:var(--text-dim); font-size:14px; margin-top:-12px; margin-bottom:18px;}
+
+  .subject-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px;}
+  .subject-card{
+    background:var(--paper-raised); border:1px solid var(--rule);
+    border-radius:var(--radius-s); padding:19px; cursor:pointer;
+    text-align:left; position:relative; overflow:hidden;
+    box-shadow:0 1px 3px rgba(16,27,51,0.05);
+    transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .subject-card:hover{border-color:var(--gold); box-shadow:0 8px 20px rgba(16,27,51,0.12); transform:translateY(-2px);}
+  .subject-card::after{
+    content:"→"; position:absolute; right:17px; bottom:15px; font-size:17px; color:var(--gold-deep);
+    transition:transform .15s ease;
+  }
+  .subject-card:hover::after{transform:translateX(4px);}
+  .subject-card .icon{font-size:24px; margin-bottom:10px; display:block; color:var(--gold-deep);}
+  .subject-card h3{font-family:var(--font-head); font-size:19px; font-weight:700; margin:0 0 4px; color:var(--heading);}
+  .subject-card .meta{font-size:12.5px; color:var(--text-dim);}
+
+  .mock-list{display:flex; flex-direction:column; gap:12px;}
+  .mock-row{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    background:var(--paper-raised); border:1px solid var(--rule); border-radius:var(--radius-s);
+    box-shadow:0 1px 3px rgba(16,27,51,0.05);
+    padding:18px 22px;
+    transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .mock-row:hover{border-color:var(--gold); box-shadow:0 8px 20px rgba(16,27,51,0.12); transform:translateY(-2px);}
+  .mock-row h3{font-family:var(--font-head); font-size:19px; font-weight:700; margin:0 0 5px; color:var(--heading);}
+  .mock-row .meta{font-size:13px; color:var(--text-dim); display:flex; gap:14px;}
+  .pill{
+    font-size:11px; font-weight:700; padding:3px 10px; border-radius:2px;
+    background:var(--muted-bg); color:var(--text-dim); text-transform:uppercase; letter-spacing:.06em;
+  }
+
+  /* Topic list view */
+  .crumb{font-size:13px; color:var(--text-dim); margin:24px 0 6px;}
+  .crumb button{background:none;border:none;color:var(--slate);font-weight:600;cursor:pointer;padding:0;font-size:13px;}
+  .topic-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin-top:18px;}
+  .topic-card{
+    background:var(--paper-raised); border:1px solid var(--rule); border-left:3px solid var(--gold);
+    border-radius:var(--radius-s); padding:18px 20px; box-shadow:0 1px 3px rgba(16,27,51,0.05);
+    transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .topic-card:hover{box-shadow:0 8px 20px rgba(16,27,51,0.12); transform:translateY(-2px);}
+  .topic-card h3{font-family:var(--font-head); font-size:18px; font-weight:700; margin:0 0 6px; color:var(--heading);}
+  .topic-card .meta{font-size:12.5px; color:var(--text-dim); margin-bottom:14px;}
+  .topic-card .row{display:flex; gap:8px; flex-wrap:wrap;}
+
+  /* Notes page */
+  .notes-page{margin-top:10px;}
+  .notes-head{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:6px;}
+  .notes-body{
+    background:var(--paper-raised); border:1px solid var(--rule); border-top:3px solid var(--ink);
+    border-radius:var(--radius-s); box-shadow:0 2px 10px rgba(16,27,51,0.06);
+    padding:36px 42px; margin-top:18px; max-width:72ch;
+  }
+  .note-h{font-family:var(--font-head); font-size:21px; font-weight:700; margin:32px 0 13px; color:var(--heading);}
+  .note-h:first-child{margin-top:0;}
+  .note-p{font-family:var(--font-serif); font-size:16px; line-height:1.7; color:var(--text); margin:0 0 15px;}
+  .note-ul{margin:0 0 15px; padding-left:22px; font-family:var(--font-serif);}
+  .note-ul li{font-size:15.5px; line-height:1.65; margin-bottom:7px;}
+  .note-code{
+    background:var(--ink); color:var(--gold-pale); border-radius:var(--radius-s); border-left:3px solid var(--gold);
+    padding:16px 18px; font-family:var(--font-mono); font-size:13px; line-height:1.6;
+    overflow-x:auto; margin:0 0 16px;
+  }
+  .notes-foot{display:flex; gap:10px; margin-top:22px;}
+
+  /* 20-day plan banner (home) */
+  .plan-banner{
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    background:var(--ink); color:var(--paper); border-radius:var(--radius-m); padding:18px 24px; margin:44px 0 0;
+    border:1px solid var(--gold-deep);
+  }
+  .plan-banner .label{font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--gold); margin-bottom:4px; font-weight:700;}
+  .plan-banner .name{font-weight:600; font-size:15.5px; font-family:var(--font-head);}
+
+  /* Challenge page */
+  .challenge-progress{margin:16px 0 26px;}
+  .cp-bar-track{width:100%; height:10px; border-radius:6px; background:var(--muted-bg); border:1px solid var(--rule); overflow:hidden;}
+  .cp-bar-fill{height:100%; background:var(--slate); border-radius:6px; transition:width .3s ease;}
+  .cp-label{font-size:13px; color:var(--text-dim); margin-top:8px; font-family:var(--font-mono);}
+  .day-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:16px;}
+  .day-card{
+    background:var(--paper-raised); border:1.5px solid var(--rule); border-radius:var(--radius-m);
+    padding:18px; position:relative;
+    transition:box-shadow .15s ease, transform .15s ease;
+  }
+  .day-card:hover{box-shadow:0 8px 20px rgba(16,27,51,0.12); transform:translateY(-2px);}
+  .day-card.day-done{border-color:var(--good); background:var(--good-bg);}
+  .day-num{font-family:var(--font-mono); font-size:11.5px; font-weight:600; color:var(--slate); letter-spacing:.04em; margin-bottom:6px;}
+  .day-card h3{font-family:var(--font-head); font-size:18px; font-weight:700; margin:0 0 6px; color:var(--heading);}
+  .day-card .meta{font-size:12px; color:var(--text-dim); margin-bottom:14px;}
+  .day-card .row{display:flex; gap:8px; flex-wrap:wrap;}
+  .day-check{position:absolute; top:14px; right:16px; font-size:12px; font-weight:700; color:var(--good);}
+
+  /* Project suggestions after the 20-day plan */
+  .next-projects{
+    margin:34px 0 10px; padding:20px 22px; background:var(--paper-raised);
+    border:1px solid var(--rule); border-left:3px solid var(--gold); border-radius:var(--radius-m);
+  }
+  .next-projects h3{font-family:var(--font-head); font-size:17px; font-weight:700; margin:0 0 12px; color:var(--heading);}
+  .next-projects ul{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px;}
+  .next-projects li{font-size:13.5px; line-height:1.55; color:var(--text-dim); padding-left:16px; position:relative;}
+  .next-projects li::before{content:"•"; position:absolute; left:0; color:var(--gold);}
+  .next-projects li strong{color:var(--heading); font-weight:600;}
+
+  /* YouTube resource link on a lesson day */
+  .video-resource{
+    display:flex; align-items:center; gap:10px; margin-top:14px; padding:11px 15px;
+    background:var(--muted-bg); border:1px solid var(--rule); border-radius:var(--radius-m);
+    color:var(--text); text-decoration:none; font-size:13px; transition:border-color .15s ease, background .15s ease;
+  }
+  .video-resource:hover{border-color:#FF0000; background:var(--paper-raised);}
+  .video-resource svg:first-child{color:#FF0000; flex-shrink:0;}
+  .video-resource span{flex:1;}
+  .video-resource strong{color:var(--heading);}
+  .video-resource-arrow{flex-shrink:0; opacity:.6;}
+
+  /* Page navigation within a day's lesson */
+  .page-indicator{
+    font-family:var(--font-mono); font-size:12px; color:var(--text-dim); margin-top:14px;
+    text-transform:uppercase; letter-spacing:.05em;
+  }
+  .page-nav{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:4px; flex-wrap:wrap;}
+  .page-dots{display:flex; gap:6px;}
+  .page-dot{width:8px; height:8px; border-radius:50%; background:var(--rule); display:inline-block;}
+  .page-dot.active{background:var(--slate);}
+
+  /* Quiz player */
+  .quiz-wrap{display:grid; grid-template-columns:220px 1fr; gap:28px; padding-top:30px;}
+  .quiz-head-bar{
+    display:flex; align-items:center; justify-content:space-between; grid-column:1/-1;
+    border-bottom:2px solid var(--ink); padding-bottom:14px; margin-bottom:6px;
+  }
+  .quiz-title{font-family:var(--font-head); font-weight:700; font-size:18px;}
+  .timer{
+    font-family:var(--font-mono); font-size:22px; font-weight:600; color:var(--heading);
+    background:var(--paper-raised); border:1.5px solid var(--ink); border-radius:var(--radius-s);
+    padding:6px 14px; letter-spacing:.03em;
+  }
+  .timer.warn{color:var(--bad); border-color:var(--bad);}
+  .palette-col{border-right:1px solid var(--rule); padding-right:20px;}
+  .palette-col h4{font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-dim); margin:0 0 12px;}
+  .palette-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:7px;}
+  .qnum{
+    width:34px; height:34px; border-radius:6px; border:1.5px solid var(--rule); background:var(--paper-raised);
+    font-family:var(--font-mono); font-size:13px; font-weight:600; cursor:pointer; color:var(--text);
+    position:relative;
+  }
+  .qnum.answered{background:var(--slate); border-color:var(--slate); color:#fff;}
+  .qnum.current{border-color:var(--gold); border-width:2.5px; box-shadow:0 0 0 2px var(--gold);}
+  .qnum.flagged::after{
+    content:""; position:absolute; top:-4px; right:-4px; width:10px; height:10px; border-radius:50%;
+    background:var(--gold-deep); border:1.5px solid var(--paper);
+  }
+  .palette-legend{margin-top:16px; font-size:12px; color:var(--text-dim); display:flex; flex-direction:column; gap:6px;}
+  .legend-sw{display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:7px; vertical-align:-1px;}
+
+  .question-pane{min-width:0;}
+  .q-progress{font-size:13px; color:var(--text-dim); margin-bottom:10px; font-family:var(--font-mono);}
+  .q-text{font-size:20.5px; line-height:1.45; font-weight:600; margin:0 0 24px; font-family:var(--font-head);}
+  .options{display:flex; flex-direction:column; gap:10px; margin-bottom:26px;}
+  .option{
+    display:flex; align-items:center; gap:12px; padding:13px 16px; border:1.5px solid var(--rule);
+    border-radius:var(--radius-m); cursor:pointer; background:var(--paper-raised); text-align:left;
+  }
+  .option:hover{border-color:var(--slate-soft);}
+  .option.selected{border-color:var(--slate); background:rgba(46,72,112,0.07);}
+  .option-key{
+    width:26px; height:26px; border-radius:50%; border:1.5px solid var(--text-dim); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:700; color:var(--text-dim);
+  }
+  .option.selected .option-key{background:var(--slate); color:#fff; border-color:var(--slate);}
+  .option.reveal-correct{border-color:var(--good); background:var(--good-bg);}
+  .option.reveal-correct .option-key{background:var(--good); border-color:var(--good); color:#fff;}
+  .option.reveal-wrong{border-color:var(--bad); background:var(--bad-bg);}
+  .option.reveal-wrong .option-key{background:var(--bad); border-color:var(--bad); color:#fff;}
+  .explain{
+    font-size:13.5px; color:var(--text-dim); background:var(--paper); border-left:3px solid var(--gold-deep);
+    padding:10px 14px; margin:-10px 0 20px; display:none;
+  }
+  .explain.show{display:block;}
+
+  .q-controls{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+  .q-controls .left-grp, .q-controls .right-grp{display:flex; gap:8px;}
+
+  /* Results */
+  .results-top{display:grid; grid-template-columns:260px 1fr; gap:36px; padding:32px 0; border-bottom:1px solid var(--rule);}
+  .donut-wrap{display:flex; flex-direction:column; align-items:center;}
+  .donut-score{font-family:var(--font-mono); font-size:15px; margin-top:10px; color:var(--text-dim);}
+  .donut-score b{font-size:20px; color:var(--heading); font-family:var(--font-body);}
+  .legend-row{display:flex; gap:18px; margin-top:14px; flex-wrap:wrap; justify-content:center;}
+  .legend-item{font-size:13px; display:flex; align-items:center; gap:6px;}
+
+  .results-meta{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-content:start;}
+  .meta-tile{background:var(--paper-raised); border:1px solid var(--rule); border-radius:var(--radius-m); padding:16px;}
+  .meta-tile .v{font-family:var(--font-mono); font-size:22px; font-weight:600;}
+  .meta-tile .l{font-size:12px; color:var(--text-dim); margin-top:3px;}
+  .results-actions{grid-column:1/-1; display:flex; gap:10px; margin-top:4px;}
+
+  .review-filters{display:flex; gap:8px; margin:24px 0 16px;}
+  .filter-chip{
+    padding:7px 14px; border-radius:20px; border:1.5px solid var(--rule); background:var(--paper-raised);
+    font-size:13px; font-weight:600; cursor:pointer; color:var(--text-dim);
+  }
+  .filter-chip.active{background:var(--ink); color:var(--gold-pale); border-color:var(--ink);}
+  .review-item{border:1px solid var(--rule); border-radius:var(--radius-m); padding:16px 18px; margin-bottom:12px; background:var(--paper-raised);}
+  .review-item .rq{font-weight:600; margin-bottom:10px; font-size:15.5px;}
+  .review-tag{font-size:11px; font-weight:700; padding:2px 8px; border-radius:10px; margin-left:8px; vertical-align:1px;}
+  .tag-correct{background:var(--good-bg); color:var(--good);}
+  .tag-wrong{background:var(--bad-bg); color:var(--bad);}
+  .tag-skip{background:var(--muted-bg); color:var(--muted);}
+  .review-ans{font-size:13.5px; margin:3px 0; color:var(--text-dim);}
+  .review-ans b{color:var(--text);}
+
+  /* History / dashboard chart */
+  .hist-chart{display:flex; align-items:flex-end; gap:10px; height:120px; margin:14px 0 6px; padding:0 4px;}
+  .hist-bar-col{display:flex; flex-direction:column; align-items:center; gap:6px; flex:1;}
+  .hist-bar{width:100%; max-width:34px; background:var(--slate); border-radius:4px 4px 0 0;}
+  .hist-lbl{font-size:10.5px; color:var(--text-dim); font-family:var(--font-mono);}
+  .empty-state{padding:30px; text-align:center; color:var(--text-dim); border:1.5px dashed var(--rule); border-radius:var(--radius-m);}
+
+  footer.foot{text-align:center; padding:30px 0 10px; color:var(--text-dim); font-size:12.5px;}
+
+  /* Chatbot widget */
+  .chat-fab-wrap{position:fixed; right:22px; bottom:22px; z-index:50; display:flex; flex-direction:column; align-items:flex-end; gap:12px;}
+  .chat-fab{
+    width:60px; height:60px; border-radius:50%; border:none; position:relative;
+    background:linear-gradient(135deg, var(--chat-grad-a), var(--chat-grad-b));
+    color:var(--ink); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 22px rgba(0,0,0,0.28); font-size:20px;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .chat-fab::before{
+    content:""; position:absolute; inset:-6px; border-radius:50%;
+    border:2px solid var(--chat-grad-b); opacity:.5;
+    animation:chatPulse 2.6s ease-out infinite;
+    pointer-events:none;
+  }
+  .chat-fab:hover{transform:translateY(-3px) scale(1.04); box-shadow:0 10px 26px rgba(0,0,0,0.34);}
+  @keyframes chatPulse{
+    0%{ transform:scale(1); opacity:.5; }
+    70%{ transform:scale(1.4); opacity:0; }
+    100%{ opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce){ .chat-fab::before{ animation:none; display:none; } }
+  .chat-panel{
+    width:340px; max-width:calc(100vw - 44px); height:460px; max-height:70vh;
+    background:var(--paper-raised); border:1px solid var(--rule); border-top:3px solid var(--chat-grad-b);
+    border-radius:var(--radius-m); box-shadow:0 14px 36px rgba(16,27,51,0.22);
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  .chat-head{
+    background:linear-gradient(135deg, var(--chat-grad-a), var(--chat-grad-b)); color:#1A1206; font-family:var(--font-head); font-weight:700; font-size:15.5px;
+    padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .chat-close{background:none; border:none; color:#1A1206; cursor:pointer; font-size:14px; padding:2px 4px;}
+  .chat-messages{flex:1; overflow-y:auto; padding:14px 16px; display:flex; flex-direction:column; gap:10px; background:var(--paper);}
+  .chat-msg{font-size:13.5px; line-height:1.5; padding:9px 13px; border-radius:var(--radius-m); max-width:88%;}
+  .chat-msg-bot{background:var(--paper-raised); border:1px solid var(--rule); color:var(--text); align-self:flex-start; border-top-left-radius:2px;}
+  .chat-msg-user{background:var(--slate); color:#fff; align-self:flex-end; border-top-right-radius:2px;}
+  .chat-input-row{display:flex; gap:8px; padding:12px; border-top:1px solid var(--rule); background:var(--paper-raised);}
+  .chat-input-row input{
+    flex:1; border:1px solid var(--rule); border-radius:var(--radius-s); padding:9px 12px;
+    font-family:var(--font-body); font-size:13.5px; color:var(--text); background:var(--paper);
+  }
+  .chat-input-row input:focus{outline:2px solid var(--slate); outline-offset:1px;}
+  .chat-send{
+    width:38px; height:38px; border-radius:var(--radius-s); border:none;
+    background:linear-gradient(135deg, var(--chat-grad-a), var(--chat-grad-b)); color:#1A1206;
+    cursor:pointer; font-size:16px; flex-shrink:0;
+  }
+  .chat-send:hover{filter:brightness(1.06);}
+
+  /* Centered page layout (chatbot widget & topbar left untouched) */
+  .hero{display:flex; flex-direction:column; align-items:center; text-align:center;}
+  .hero p.lede{margin-left:auto; margin-right:auto;}
+  .hero-actions{display:flex; gap:10px; margin-top:18px; justify-content:center; flex-wrap:wrap;}
+  .resume-card{flex-direction:column; justify-content:center; text-align:center; margin-left:auto; margin-right:auto; max-width:460px;}
+  .resume-card .label, .resume-card .name{text-align:center; width:100%;}
+  .plan-banner{flex-direction:column; justify-content:center; text-align:center;}
+  .plan-banner .label, .plan-banner .name{text-align:center; width:100%;}
+  h2.section-head, .section-sub{text-align:center;}
+  .subject-grid{justify-items:center;}
+  .subject-card{text-align:center; width:100%;}
+  .subject-card::after{position:static; display:block; margin-top:8px;}
+  .mock-list{align-items:center;}
+  .mock-row{flex-direction:column; text-align:center; width:100%; max-width:640px; margin-left:auto; margin-right:auto;}
+  .day-grid, .topic-grid{justify-items:center;}
+  .day-card, .topic-card{text-align:center; width:100%;}
+  .topic-card .row{justify-content:center;}
+  .stat-panel{text-align:center; margin-left:auto; margin-right:auto;}
+  .plan-progress-track{max-width:640px; margin-left:auto; margin-right:auto;}
+  .notes-body{margin-left:auto; margin-right:auto;}
+  .notes-head{justify-content:center; text-align:center;}
+  .hist-chart{justify-content:center;}
+  .results-top, .quiz-wrap{justify-content:center;}
+
+  /* Login gate */
+  .login-gate{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;}
+  .login-card{
+    background:var(--paper-raised); border:1px solid var(--rule); border-radius:var(--radius-m);
+    padding:44px 36px; max-width:380px; width:100%; text-align:center;
+    box-shadow:0 10px 40px rgba(16,27,51,0.14);
+  }
+  .login-mark{
+    width:60px; height:60px; border-radius:50%; margin:0 auto 18px;
+    background:linear-gradient(135deg, var(--chat-grad-a), var(--chat-grad-b)); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-head); font-weight:700; font-size:24px;
+  }
+  .login-card h1{font-family:var(--font-head); font-size:23px; margin:0 0 8px; color:var(--heading);}
+  .login-card p{color:var(--text-dim); font-size:14px; margin:0 0 22px;}
+  .login-card input{
+    width:100%; padding:12px 14px; border-radius:var(--radius-s); border:1.5px solid var(--rule);
+    background:var(--paper); color:var(--text); font-size:15px; font-family:var(--font-body);
+    text-align:center; box-sizing:border-box;
+  }
+  .login-card input:focus{outline:none; border-color:var(--gold);}
+  .login-card input.shake{animation:loginShake .4s ease;}
+  @keyframes loginShake{ 0%,100%{transform:translateX(0);} 25%{transform:translateX(-6px);} 75%{transform:translateX(6px);} }
+  .login-submit{width:100%; justify-content:center; margin-top:14px;}
+  .user-greeting{font-size:12.5px; color:var(--text-dim); display:flex; align-items:center; gap:0;}
+  .user-greeting button{background:none; border:none; color:var(--gold-deep); cursor:pointer; font-size:12.5px; text-decoration:underline; padding:0 0 0 4px; font-family:var(--font-body);}
+
+  @media (max-width:760px){
+    .shell{padding:0 18px 56px;}
+    .topbar{padding:16px 18px 16px;}
+    .hero{grid-template-columns:1fr; padding:30px 0 26px;}
+    .hero-actions{flex-direction:column; width:100%;}
+    .hero-actions .btn{width:100%;}
+    .resume-card{max-width:none;}
+    h2.section-head{font-size:22px; margin:34px 0 14px;}
+    .stat-panel{grid-template-columns:repeat(2,1fr) !important; gap:18px; padding:22px 20px;}
+    .subject-grid, .day-grid, .topic-grid{grid-template-columns:1fr;}
+    .notes-body{padding:24px 18px;}
+    .login-card{padding:34px 24px;}
+    .quiz-wrap{grid-template-columns:1fr;}
+    .palette-col{border-right:none; border-bottom:1px solid var(--rule); padding-right:0; padding-bottom:18px;}
+    .results-top{grid-template-columns:1fr;}
+    .results-meta{grid-template-columns:1fr 1fr;}
+    .chat-panel{height:60vh;}
+  }
+  @media (max-width:480px){
+    .brand-name{font-size:19px;}
+    .user-greeting{display:none;}
+    .q-text{font-size:17.5px;}
+    .results-meta{grid-template-columns:1fr;}
+    .mock-row .meta, .subject-card .meta{flex-wrap:wrap; justify-content:center;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important;}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ============================= DATA ============================= */
+const SUBJECTS = [
+  {
+    id:'math', name:'Mathematics', icon:'∑',
+    topics:[
+      {id:'algebra', name:'Algebra Basics', questions:[
+        {q:'Solve for x: 3x + 7 = 22', opts:['x = 5','x = 7','x = 4','x = 6'], a:0, ex:'Subtract 7 from both sides to get 3x = 15, then divide by 3.'},
+        {q:'Simplify: 4(x + 3) − 2x', opts:['2x + 12','2x + 6','6x + 12','2x + 3'], a:0, ex:'Distribute to get 4x + 12 − 2x = 2x + 12.'},
+        {q:'If y = 2x − 1 and x = 4, what is y?', opts:['6','7','8','9'], a:1, ex:'y = 2(4) − 1 = 8 − 1 = 7.'},
+        {q:'Which value of x satisfies x² = 49?', opts:['x = 6','x = 7','x = 8','x = 9'], a:1, ex:'7 × 7 = 49.'},
+        {q:'Factor: x² − 9', opts:['(x−3)(x+3)','(x−9)(x+1)','(x−3)²','(x+9)(x−1)'], a:0, ex:'This is a difference of squares: a² − b² = (a−b)(a+b).'},
+        {q:'What is the slope of the line y = 3x − 2?', opts:['−2','3','−3','2'], a:1, ex:'In y = mx + c, m is the slope, here m = 3.'}
+      ]},
+      {id:'geometry', name:'Geometry Essentials', questions:[
+        {q:'A triangle has angles 50° and 60°. What is the third angle?', opts:['60°','70°','80°','90°'], a:1, ex:'Angles in a triangle sum to 180°; 180 − 50 − 60 = 70°.'},
+        {q:'What is the area of a rectangle 8cm by 5cm?', opts:['13 cm²','40 cm²','35 cm²','45 cm²'], a:1, ex:'Area = length × width = 8 × 5 = 40.'},
+        {q:'How many sides does a hexagon have?', opts:['5','6','7','8'], a:1, ex:'"Hex" means six.'},
+        {q:'The circumference of a circle is given by:', opts:['πr²','2πr','πd²','4πr'], a:1, ex:'Circumference = 2πr (or πd).'},
+        {q:'A right angle measures:', opts:['45°','60°','90°','180°'], a:2, ex:'A right angle is exactly 90°.'},
+        {q:'What is the hypotenuse of a right triangle with legs 3 and 4?', opts:['5','6','7','4.5'], a:0, ex:'By the Pythagorean theorem, √(3²+4²) = √25 = 5.'}
+      ]}
+    ]
+  },
+  {
+    id:'science', name:'Science', icon:'⚛',
+    topics:[
+      {id:'physics', name:'Physics Fundamentals', questions:[
+        {q:'What is the SI unit of force?', opts:['Joule','Newton','Watt','Pascal'], a:1, ex:'Force is measured in Newtons (N).'},
+        {q:'What force pulls objects toward Earth?', opts:['Magnetism','Friction','Gravity','Tension'], a:2, ex:'Gravity is the attractive force between masses.'},
+        {q:'Light travels fastest through:', opts:['Water','Glass','Vacuum','Air'], a:2, ex:'Light has no medium to slow it in a vacuum, so it travels fastest there.'},
+        {q:'Which quantity measures how fast velocity changes?', opts:['Speed','Acceleration','Displacement','Momentum'], a:1, ex:'Acceleration is the rate of change of velocity over time.'},
+        {q:'Sound cannot travel through:', opts:['Air','Water','Steel','Vacuum'], a:3, ex:'Sound needs a medium to travel; a vacuum has none.'},
+        {q:'What type of energy is stored in a stretched rubber band?', opts:['Kinetic','Potential','Thermal','Chemical'], a:1, ex:'A stretched band stores elastic potential energy.'}
+      ]},
+      {id:'biology', name:'Biology Basics', questions:[
+        {q:'The basic unit of life is the:', opts:['Atom','Cell','Tissue','Organ'], a:1, ex:'The cell is the smallest structural and functional unit of life.'},
+        {q:'Which organ pumps blood through the body?', opts:['Lungs','Kidney','Heart','Liver'], a:2, ex:'The heart pumps blood via rhythmic contractions.'},
+        {q:'Photosynthesis mainly occurs in the:', opts:['Mitochondria','Chloroplast','Nucleus','Ribosome'], a:1, ex:'Chloroplasts contain chlorophyll used to capture light energy.'},
+        {q:'DNA stands for:', opts:['Deoxyribonucleic Acid','Dinucleic Acid','Diribose Nucleic Acid','Deoxyribose Nuclear Acid'], a:0, ex:'DNA = Deoxyribonucleic Acid, the molecule carrying genetic information.'},
+        {q:'Which gas do plants absorb for photosynthesis?', opts:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'], a:2, ex:'Plants take in CO₂ and release oxygen during photosynthesis.'},
+        {q:'Humans have how many pairs of chromosomes?', opts:['23','46','21','32'], a:0, ex:'Humans have 23 pairs, totaling 46 chromosomes.'}
+      ]}
+    ]
+  },
+  {
+    id:'english', name:'English', icon:'✎',
+    topics:[
+      {id:'grammar', name:'Grammar Rules', questions:[
+        {q:'Choose the correct sentence:', opts:['She don\'t like tea.','She doesn\'t likes tea.','She doesn\'t like tea.','She not like tea.'], a:2, ex:'"Doesn\'t" (does not) pairs with the base verb "like".'},
+        {q:'Identify the adjective: "The bright moon rose slowly."', opts:['Moon','Bright','Rose','Slowly'], a:1, ex:'"Bright" describes the noun "moon".'},
+        {q:'Which word is a conjunction?', opts:['Quickly','Because','Beautiful','Running'], a:1, ex:'"Because" joins clauses, making it a conjunction.'},
+        {q:'What is the plural of "child"?', opts:['Childs','Childes','Children','Childrens'], a:2, ex:'"Children" is the irregular plural of "child".'},
+        {q:'Pick the correctly punctuated sentence:', opts:['Its a sunny day.','It\'s a sunny day.','Its\' a sunny day.','It is a sunny day,'], a:1, ex:'"It\'s" is the contraction of "it is".'},
+        {q:'Which sentence uses the past tense correctly?', opts:['I go to school yesterday.','I goes to school yesterday.','I went to school yesterday.','I going to school yesterday.'], a:2, ex:'"Went" is the simple past tense of "go".'}
+      ]},
+      {id:'vocab', name:'Vocabulary Builder', questions:[
+        {q:'A synonym for "happy" is:', opts:['Gloomy','Joyful','Furious','Tired'], a:1, ex:'"Joyful" shares the meaning of "happy".'},
+        {q:'An antonym for "ancient" is:', opts:['Modern','Old','Historic','Classic'], a:0, ex:'"Modern" means the opposite of "ancient".'},
+        {q:'"Benevolent" most nearly means:', opts:['Cruel','Kind','Nervous','Silent'], a:1, ex:'"Benevolent" means kind and well-meaning.'},
+        {q:'Choose the word that means "to make something clear":', opts:['Confuse','Clarify','Conceal','Complicate'], a:1, ex:'"Clarify" means to make something easier to understand.'},
+        {q:'"Frugal" describes someone who is:', opts:['Wasteful','Thrifty','Generous','Lazy'], a:1, ex:'"Frugal" means careful with money, i.e. thrifty.'},
+        {q:'A word that means "huge" is:', opts:['Tiny','Immense','Narrow','Faint'], a:1, ex:'"Immense" means extremely large.'}
+      ]}
+    ]
+  },
+  {
+    id:'gk', name:'General Knowledge', icon:'🌐',
+    topics:[
+      {id:'world', name:'World Affairs', questions:[
+        {q:'How many continents are there on Earth?', opts:['5','6','7','8'], a:2, ex:'There are seven continents.'},
+        {q:'The United Nations headquarters is located in:', opts:['Geneva','New York','Paris','London'], a:1, ex:'UN headquarters is in New York City.'},
+        {q:'Which is the largest ocean on Earth?', opts:['Atlantic','Indian','Arctic','Pacific'], a:3, ex:'The Pacific Ocean is the largest by area.'},
+        {q:'Which currency is used in Japan?', opts:['Won','Yuan','Yen','Ringgit'], a:2, ex:'Japan\'s currency is the Yen.'},
+        {q:'Mount Everest is located in which mountain range?', opts:['Andes','Alps','Himalayas','Rockies'], a:2, ex:'Mount Everest is part of the Himalayas.'},
+        {q:'The Sahara Desert is located mainly in:', opts:['Asia','Africa','South America','Australia'], a:1, ex:'The Sahara spans much of North Africa.'}
+      ]},
+      {id:'history', name:'History Highlights', questions:[
+        {q:'The printing press was invented by:', opts:['Isaac Newton','Johannes Gutenberg','Leonardo da Vinci','Thomas Edison'], a:1, ex:'Gutenberg introduced the movable-type printing press in Europe.'},
+        {q:'World War II ended in the year:', opts:['1943','1945','1948','1950'], a:1, ex:'WWII ended in 1945.'},
+        {q:'The ancient pyramids are most associated with:', opts:['Greece','Rome','Egypt','Persia'], a:2, ex:'The Great Pyramids are located in Egypt.'},
+        {q:'Who was the first person to walk on the Moon?', opts:['Yuri Gagarin','Buzz Aldrin','Neil Armstrong','John Glenn'], a:2, ex:'Neil Armstrong stepped onto the Moon in 1969.'},
+        {q:'The Great Wall is located in:', opts:['India','China','Japan','Mongolia'], a:1, ex:'The Great Wall was built across northern China.'},
+        {q:'The Renaissance began in:', opts:['Spain','Germany','Italy','France'], a:2, ex:'The Renaissance began in Italy in the 14th century.'}
+      ]}
+    ]
+  },
+  {
+    id:'cs', name:'Computer Science', icon:'⌘',
+    topics:[
+      {id:'programming', name:'Programming Basics', questions:[
+        {q:'Which symbol is commonly used for a single-line comment in many languages?', opts:['//','##','**','<<'], a:0, ex:'"//" denotes a single-line comment in languages like C, Java and JavaScript.'},
+        {q:'A loop that may never execute its body is a:', opts:['do-while loop','while loop','for loop','infinite loop'], a:1, ex:'A while loop checks the condition before running, so it can skip the body entirely.'},
+        {q:'What does "variable" mean in programming?', opts:['A fixed value','A named storage location','A type of loop','A syntax error'], a:1, ex:'A variable is a named location used to store a value that can change.'},
+        {q:'Which data structure uses FIFO (first-in, first-out)?', opts:['Stack','Queue','Tree','Graph'], a:1, ex:'A queue processes elements in the order they arrive.'},
+        {q:'What does "HTML" stand for?', opts:['Hyper Trainer Marking Language','HyperText Markup Language','Hyperlink Text Markup Language','Home Tool Markup Language'], a:1, ex:'HTML = HyperText Markup Language.'},
+        {q:'Which of these is a programming language?', opts:['Photoshop','Python','Excel','Figma'], a:1, ex:'Python is a widely used programming language.'}
+      ]},
+      {id:'fundamentals', name:'Computer Fundamentals', questions:[
+        {q:'The brain of the computer is the:', opts:['RAM','CPU','Hard disk','Monitor'], a:1, ex:'The CPU (Central Processing Unit) executes instructions.'},
+        {q:'Which of these is an input device?', opts:['Monitor','Printer','Keyboard','Speaker'], a:2, ex:'A keyboard is used to input data into a computer.'},
+        {q:'1 Byte equals how many bits?', opts:['4','8','16','32'], a:1, ex:'1 Byte = 8 bits.'},
+        {q:'RAM is a type of:', opts:['Permanent storage','Volatile memory','Output device','Operating system'], a:1, ex:'RAM loses its data when power is off, making it volatile memory.'},
+        {q:'Which of these is an operating system?', opts:['Word','Windows','Chrome','Excel'], a:1, ex:'Windows is an operating system; the others are applications.'},
+        {q:'The full form of "URL" is:', opts:['Uniform Resource Locator','Universal Record Link','Unified Resource Language','United Resource Locator'], a:0, ex:'URL = Uniform Resource Locator, the web address of a resource.'}
+      ]}
+    ]
+  },
+  {
+    id:'ds', name:'Data Science', icon:'📊',
+    topics:[
+      {
+        id:'stats', name:'Statistics & Probability',
+        notes:[
+          {type:'h', text:'Why statistics matters in data science'},
+          {type:'p', text:'Statistics gives you the tools to summarize data, measure uncertainty, and decide whether a pattern is real or just noise. Almost every model and dashboard rests on a handful of statistical ideas.'},
+          {type:'h', text:'Measures of central tendency'},
+          {type:'ul', items:[
+            'Mean — the average; sensitive to outliers.',
+            'Median — the middle value; robust to outliers.',
+            'Mode — the most frequent value; useful for categorical data.'
+          ]},
+          {type:'h', text:'Measures of spread'},
+          {type:'ul', items:[
+            'Variance — average squared distance from the mean.',
+            'Standard deviation — square root of variance, in the same units as the data.',
+            'Interquartile range (IQR) — spread of the middle 50% of values, robust to outliers.'
+          ]},
+          {type:'h', text:'Probability basics'},
+          {type:'p', text:'Probability measures how likely an event is, from 0 (impossible) to 1 (certain). Two events are independent if one occurring does not change the probability of the other. Conditional probability, written P(A|B), is the probability of A given that B has already happened.'},
+          {type:'h', text:'The normal distribution'},
+          {type:'p', text:'Many real-world measurements cluster around a mean in a symmetric bell curve. About 68% of values fall within one standard deviation of the mean, and about 95% fall within two — a rule of thumb used constantly when checking whether a value is unusual.'},
+          {type:'h', text:'p-values, in plain terms'},
+          {type:'p', text:'A p-value estimates how surprising your observed result would be if there were truly no effect. A small p-value (commonly below 0.05) suggests the result is unlikely to be due to chance alone — but it is not the probability that your hypothesis is true.'}
+        ],
+        questions:[
+          {q:'Which measure of central tendency is least affected by extreme outliers?', opts:['Mean','Median','Range','Standard deviation'], a:1, ex:'The median only depends on the middle value(s), so outliers barely shift it.'},
+          {q:'Standard deviation is the square root of the:', opts:['Mean','Median','Variance','Range'], a:2, ex:'Standard deviation = √variance.'},
+          {q:'In a normal distribution, roughly what percentage of values fall within 1 standard deviation of the mean?', opts:['50%','68%','95%','99%'], a:1, ex:'About 68% of values lie within one standard deviation in a normal distribution.'},
+          {q:'Two events are independent if:', opts:['They always occur together','One occurring changes the probability of the other','One occurring does not affect the probability of the other','They can never occur together'], a:2, ex:'Independence means knowing one event happened gives no information about the other.'},
+          {q:'A small p-value (e.g. 0.01) suggests:', opts:['The null hypothesis is definitely true','The result is unlikely under the null hypothesis','The sample size was too small','The effect size is large'], a:1, ex:'A small p-value means the observed data would be unusual if there were truly no effect.'},
+          {q:'Which statistic describes the spread of the middle 50% of a dataset?', opts:['Mean','Mode','Interquartile range','Variance'], a:2, ex:'The IQR covers the middle 50%, between the 25th and 75th percentile.'}
+        ]
+      },
+      {
+        id:'python', name:'Python for Data Analysis',
+        notes:[
+          {type:'h', text:'Why Python for data science'},
+          {type:'p', text:'Python pairs readable syntax with a mature ecosystem: NumPy for numerical arrays, pandas for tabular data, and matplotlib/seaborn for plotting. Most analysis workflows combine all three.'},
+          {type:'h', text:'NumPy arrays'},
+          {type:'p', text:'A NumPy array stores numbers in a fixed-size, typed grid, which makes bulk math fast. Operations apply element-wise without writing explicit loops.'},
+          {type:'code', text:"import numpy as np\n\narr = np.array([1, 2, 3, 4])\narr * 2            # array([2, 4, 6, 8])\narr.mean()          # 2.5\narr.std()           # 1.118..."},
+          {type:'h', text:'pandas DataFrames'},
+          {type:'p', text:'A DataFrame is a labeled, two-dimensional table — like a spreadsheet you can script. Each column has its own data type, and rows are indexed.'},
+          {type:'code', text:"import pandas as pd\n\ndf = pd.read_csv('sales.csv')\ndf.head()\ndf['revenue'] = df['price'] * df['quantity']\ndf.groupby('region')['revenue'].sum()"},
+          {type:'h', text:'Common cleaning steps'},
+          {type:'ul', items:[
+            'df.isna().sum() — count missing values per column.',
+            'df.dropna() / df.fillna(value) — remove or fill missing values.',
+            'df.drop_duplicates() — remove duplicate rows.',
+            'df.astype() — fix a column\'s data type.'
+          ]},
+          {type:'h', text:'Selecting and filtering'},
+          {type:'p', text:'Use df[\'column\'] to select a column, and boolean conditions to filter rows, e.g. df[df[\'age\'] > 30] keeps only rows where age exceeds 30.'}
+        ],
+        questions:[
+          {q:'Which library provides the DataFrame, a labeled 2D table structure?', opts:['NumPy','pandas','matplotlib','requests'], a:1, ex:'pandas introduces the DataFrame for tabular data.'},
+          {q:'Which NumPy expression computes the average of an array called arr?', opts:['arr.total()','arr.sum() / 1','arr.mean()','arr.avg()'], a:2, ex:'NumPy arrays have a built-in .mean() method.'},
+          {q:'What does df.dropna() do?', opts:['Deletes the whole DataFrame','Removes rows/columns with missing values','Fills missing values with zero','Sorts the DataFrame'], a:1, ex:'dropna() removes rows (by default) containing NaN values.'},
+          {q:'Which line correctly filters a DataFrame to rows where age is over 30?', opts:["df.filter(age > 30)","df[df['age'] > 30]","df.where('age' > 30)","df['age'].greater(30)"], a:1, ex:'Boolean indexing with df[condition] is the standard way to filter rows.'},
+          {q:'df.groupby(\'region\')[\'revenue\'].sum() returns:', opts:['A single total across all rows','Total revenue for each region','A sorted list of regions','An error, since sum needs no column'], a:1, ex:'groupby splits data by region, then sum() aggregates revenue within each group.'},
+          {q:'Which method counts missing values per column?', opts:['df.isna().sum()','df.count()','df.missing()','df.nan_total()'], a:0, ex:'df.isna() flags missing cells, and .sum() totals them per column.'}
+        ]
+      },
+      {
+        id:'ml', name:'Machine Learning Basics',
+        notes:[
+          {type:'h', text:'What machine learning is'},
+          {type:'p', text:'Machine learning builds models that find patterns in data and use them to make predictions on new, unseen data — rather than following rules written by hand.'},
+          {type:'h', text:'Supervised vs unsupervised learning'},
+          {type:'ul', items:[
+            'Supervised learning — trains on labeled examples (input + correct answer), e.g. predicting house prices.',
+            'Unsupervised learning — finds structure in unlabeled data, e.g. grouping customers into segments.'
+          ]},
+          {type:'h', text:'Regression vs classification'},
+          {type:'p', text:'Regression predicts a continuous number (like a price or temperature). Classification predicts a category (like spam vs not-spam).'},
+          {type:'h', text:'Overfitting and underfitting'},
+          {type:'p', text:'An overfit model memorizes training data, including its noise, and performs poorly on new data. An underfit model is too simple to capture the real pattern, performing poorly on both training and new data. The goal is a model that generalizes well.'},
+          {type:'h', text:'Train/test split'},
+          {type:'p', text:'Data is typically split into a training set (used to fit the model) and a test set (held back to check performance on unseen data), so accuracy numbers reflect real-world generalization rather than memorization.'},
+          {type:'h', text:'Common algorithms to know'},
+          {type:'ul', items:[
+            'Linear regression — fits a straight-line relationship for continuous targets.',
+            'Logistic regression — predicts probabilities for classification problems.',
+            'Decision trees — split data by feature thresholds into branches.',
+            'k-means — groups unlabeled data into k clusters by similarity.'
+          ]}
+        ],
+        questions:[
+          {q:'Predicting a house price from its features is an example of:', opts:['Classification','Regression','Clustering','Reinforcement learning'], a:1, ex:'House price is a continuous number, so this is a regression problem.'},
+          {q:'Which type of learning uses labeled input-output pairs for training?', opts:['Unsupervised learning','Supervised learning','Clustering','Dimensionality reduction'], a:1, ex:'Supervised learning trains on examples where the correct answer is already known.'},
+          {q:'A model that performs very well on training data but poorly on new data is:', opts:['Underfit','Overfit','Well-regularized','Unsupervised'], a:1, ex:'Overfitting means the model memorized training noise instead of the general pattern.'},
+          {q:'Why do we split data into training and test sets?', opts:['To make training faster','To estimate performance on unseen data','To remove missing values','To reduce the number of features'], a:1, ex:'A held-out test set shows how well the model generalizes beyond the data it trained on.'},
+          {q:'Which algorithm is typically used for unsupervised clustering?', opts:['Linear regression','Logistic regression','k-means','Decision tree classifier'], a:2, ex:'k-means groups unlabeled points into k clusters based on similarity.'},
+          {q:'Logistic regression is most commonly used for:', opts:['Predicting continuous values','Classification problems','Clustering unlabeled data','Reducing dimensionality'], a:1, ex:'Despite the name, logistic regression predicts class probabilities, making it a classification method.'}
+        ]
+      }
+    ]
+  }
+];
+
+const MOCK_TESTS = [
+  {
+    id:'mock1', name:'Foundation Mock Test', durationMin:18,
+    sections:[
+      {subject:'math', topic:'algebra', count:3},
+      {subject:'science', topic:'physics', count:3},
+      {subject:'english', topic:'grammar', count:3},
+      {subject:'gk', topic:'world', count:3}
+    ]
+  },
+  {
+    id:'mock2', name:'Quick Assessment', durationMin:10,
+    sections:[
+      {subject:'cs', topic:'programming', count:3},
+      {subject:'science', topic:'biology', count:3},
+      {subject:'english', topic:'vocab', count:3}
+    ]
+  },
+  {
+    id:'mock3', name:'Data Science Mock Test', durationMin:15,
+    sections:[
+      {subject:'ds', topic:'stats', count:4},
+      {subject:'ds', topic:'python', count:4},
+      {subject:'ds', topic:'ml', count:4}
+    ]
+  }
+];
+
+/* 20-Day Data Science challenge: one short lesson + one mock drill per day */
+const DS_CHALLENGE = [
+  { day:1, title:'What is Data Science?',
+    video:{channel:'Krish Naik', url:'https://www.youtube.com/@krishnaik06/search?query=what%20is%20data%20science'},
+    pages:[
+      [
+        {type:'p', text:'Data science is the practice of using statistics, programming, and domain knowledge to turn raw data into decisions. It blends three skill sets: math and statistics to reason about uncertainty, code to work with data at scale, and enough context about the subject to know which questions actually matter.'},
+        {type:'p', text:'Think of it as sitting at the intersection of three circles — math/stats, computer science, and domain expertise. A statistician without code struggles to work with large or messy datasets. A programmer without statistics may build something that runs but draws the wrong conclusions. And either one without domain context may answer a question nobody needed answered.'},
+        {type:'h', text:'Where you will see it in practice'},
+        {type:'ul', items:[
+          'A retailer forecasting demand for next month\'s inventory.',
+          'A bank deciding whether a transaction looks fraudulent.',
+          'A hospital predicting which patients are at higher readmission risk.',
+          'A streaming service recommending the next show to watch.'
+        ]},
+        {type:'p', text:'In every one of these, raw numbers alone are not the deliverable — a decision or action is. That is the thread running through this entire 20-day plan: every tool you learn (statistics, Python, visualization, machine learning) exists to help turn data into a decision someone can act on.'}
+      ],
+      [
+        {type:'h', text:'The five-step workflow'},
+        {type:'p', text:'Most data science projects move through the same broad stages, even if they loop back and repeat steps along the way:'},
+        {type:'ul', items:[
+          'Collect — gather data from databases, spreadsheets, files or APIs.',
+          'Clean — fix missing values, duplicates and inconsistent formats.',
+          'Explore — summarize and visualize the data to understand its shape.',
+          'Model — fit a statistical or machine learning model to find patterns.',
+          'Communicate — turn the results into a decision, report or product feature.'
+        ]},
+        {type:'h', text:'Why each step earns its place'},
+        {type:'p', text:'Skipping "clean" means your exploration and model are built on sand — a few bad rows can quietly distort an average or confuse a model. Skipping "explore" means you jump straight to modeling without understanding what you are modeling, which often leads to picking the wrong technique. And skipping "communicate" is the most common failure of all: a technically excellent model that nobody understands, trusts, or acts on creates zero real-world value.'},
+        {type:'p', text:'Over the next 19 days you will touch every one of these steps: statistics and probability give you the vocabulary to reason about data, Python/NumPy/pandas give you the tools to collect and clean it, visualization and EDA help you explore it, and the machine learning days show you how to model it and judge whether a model is any good.'}
+      ],
+      [
+        {type:'h', text:'Roles in the field'},
+        {type:'ul', items:[
+          'Data analyst — focuses on reporting, dashboards and descriptive statistics for business decisions.',
+          'Data scientist — builds predictive models and runs experiments, blending statistics with code.',
+          'Machine learning engineer — takes models from a notebook into production software systems.',
+          'Data engineer — builds the pipelines that collect, move and store data reliably at scale.'
+        ]},
+        {type:'h', text:'The everyday tool stack'},
+        {type:'p', text:'Python and SQL are the two most common languages — SQL to query data stored in databases, Python to clean, analyze and model it. Spreadsheets (Excel/Google Sheets) still handle a huge share of quick, small analyses. For sharing results, dashboards (Tableau, Power BI) or notebooks (Jupyter) are the usual delivery format, and cloud platforms (AWS, GCP, Azure) increasingly host the data and the models themselves.'},
+        {type:'h', text:'What "good" data science work looks like'},
+        {type:'p', text:'Beyond getting the right number, strong data science work is reproducible — someone else (including future you) can rerun the analysis and get the same result — and well documented, so the reasoning behind a conclusion is as clear as the conclusion itself. These habits matter as much as any algorithm you will learn in this plan.'}
+      ]
+    ],
+    drill:[
+      {q:'Data science mainly combines statistics, programming and:', opts:['Graphic design','Domain knowledge','Hardware engineering','Accounting software'], a:1, ex:'Domain knowledge tells you which questions and metrics actually matter.'},
+      {q:'In a typical workflow, which step usually comes first?', opts:['Modeling','Communicating results','Collecting data','Hyperparameter tuning'], a:2, ex:'You need data in hand before you can clean, explore or model it.'},
+      {q:'Why is the "clean" step necessary before analysis?', opts:['It makes files smaller','Raw data often has missing or inconsistent values','It is required by law','It speeds up the internet connection'], a:1, ex:'Messy data leads to misleading summaries and broken models if not cleaned first.'},
+      {q:'The "communicate" step is important mainly because:', opts:['Models are illegal to keep private','Insights only create value once stakeholders can act on them','It is the shortest step','It replaces the need for cleaning'], a:1, ex:'A great model that nobody understands or acts on delivers no real-world value.'}
+    ]
+  },
+  { day:2, title:'Descriptive Statistics',
+    video:{channel:'StatQuest with Josh Starmer', url:'https://www.youtube.com/@statquest/search?query=descriptive%20statistics'},
+    pages:[
+      [
+        {type:'p', text:'Descriptive statistics compress a whole dataset into a handful of numbers that describe its "typical" value and how spread out it is. These are the first numbers any analyst computes, because they tell you what you are working with before you build anything on top of it.'},
+        {type:'h', text:'Measures of central tendency'},
+        {type:'ul', items:[
+          'Mean — the sum of all values divided by how many there are. Easy to compute, but pulled strongly toward outliers.',
+          'Median — the middle value once the data is sorted. Resistant to outliers because it only cares about position, not size.',
+          'Mode — the most frequently occurring value. The only sensible "average" for categorical data like favorite color.'
+        ]},
+        {type:'p', text:'Example: for the salaries ₹30k, ₹32k, ₹35k, ₹34k, ₹500k, the mean is pulled up to roughly ₹126k by the one large value, while the median stays a much more representative ₹34k. Whenever a dataset might contain extreme values, the median is usually the safer "typical value" to report.'}
+      ],
+      [
+        {type:'h', text:'Measures of spread'},
+        {type:'ul', items:[
+          'Range — maximum minus minimum; simple, but entirely driven by the two extreme points.',
+          'Variance — the average squared distance of each value from the mean; useful mathematically but in squared units.',
+          'Standard deviation — the square root of variance, back in the original units, so it is easier to interpret.',
+          'Interquartile range (IQR) — the spread of the middle 50% of the data, from the 25th to the 75th percentile; resistant to outliers like the median is.'
+        ]},
+        {type:'p', text:'A small standard deviation means values cluster tightly around the mean; a large one means they are spread widely. Two datasets can have the same mean but very different standard deviations — which is why reporting spread alongside the average is essential, not optional.'},
+        {type:'h', text:'Choosing the right pair'},
+        {type:'p', text:'As a rule of thumb: if a dataset looks roughly symmetric with no extreme outliers, mean and standard deviation work well together. If it is skewed or outlier-prone, median and IQR give a more honest picture.'}
+      ],
+      [
+        {type:'h', text:'A fully worked example'},
+        {type:'p', text:'Take the dataset [4, 8, 6, 5, 3, 7, 50]. Sorted: [3, 4, 5, 6, 7, 8, 50].'},
+        {type:'ul', items:[
+          'Mean = (4+8+6+5+3+7+50)/7 = 83/7 ≈ 11.86 — pulled high by the 50.',
+          'Median = 6 (the middle value in the sorted list of 7 numbers).',
+          'Range = 50 − 3 = 47.',
+          'Without the outlier, the mean of [3,4,5,6,7,8] would be 5.5 — much closer to the median, showing exactly how much one value distorted it.'
+        ]},
+        {type:'h', text:'Common mistakes to avoid'},
+        {type:'ul', items:[
+          'Reporting only the mean for a skewed dataset, hiding how misleading it is.',
+          'Confusing sample standard deviation (divides by n−1) with population standard deviation (divides by n) — they give slightly different answers.',
+          'Treating a high standard deviation as automatically "bad" — spread is often just a real property of the data, not an error.'
+        ]}
+      ]
+    ],
+    drill:[
+      {q:'A dataset has one extremely large outlier. Which summary is least affected?', opts:['Mean','Median','Sum','Range'], a:1, ex:'The median depends only on position in the sorted list, not the outlier\'s size.'},
+      {q:'If every value in a dataset is identical, the standard deviation is:', opts:['Undefined','Negative','Zero','Equal to the mean'], a:2, ex:'No spread from the mean means zero standard deviation.'},
+      {q:'Which statistic is most appropriate for summarizing categorical data like favorite color?', opts:['Mean','Median','Mode','Standard deviation'], a:2, ex:'Mode (the most frequent category) makes sense for non-numeric categories.'},
+      {q:'Range is calculated as:', opts:['Mean − median','Maximum − minimum','Variance × 2','Mode − mean'], a:1, ex:'Range is simply the difference between the largest and smallest value.'}
+    ]
+  },
+  { day:3, title:'Probability Foundations',
+    video:{channel:'StatQuest with Josh Starmer', url:'https://www.youtube.com/@statquest/search?query=probability'},
+    pages:[
+      [
+        {type:'p', text:'Probability quantifies uncertainty on a scale from 0 (impossible) to 1 (certain). A probability of 0.5 means two equally likely outcomes, such as a fair coin landing heads. Every valid probability distribution\'s outcomes must sum to exactly 1 — something has to happen.'},
+        {type:'h', text:'Independent vs dependent events'},
+        {type:'p', text:'Two events are independent when one happening tells you nothing about the other — flipping a coin twice, the second flip does not "remember" the first. Events are dependent when knowing one changes your belief about the other, like drawing two cards from a deck without replacement: once the first card is gone, the odds for the second card shift.'},
+        {type:'h', text:'Mutually exclusive events'},
+        {type:'p', text:'Mutually exclusive events cannot both happen at once — rolling a single die, you cannot get a 2 and a 5 on the same roll. Note this is a different idea from independence: mutually exclusive events are actually strongly dependent, since one occurring makes the other impossible.'}
+      ],
+      [
+        {type:'h', text:'Conditional probability'},
+        {type:'p', text:'Conditional probability, written P(A|B), is the probability of A given that B has already happened. It updates your odds using new information. For example, the probability a random person has a rare disease might be low overall, but the probability given that they tested positive on a screening test is a different (usually much higher, though still not certain) number.'},
+        {type:'p', text:'This distinction matters constantly in data science: a model\'s raw prediction is really a conditional probability — "given these features, how likely is this outcome?" — and separating P(A) from P(A|B) is the first step toward understanding concepts like Bayes\' theorem later on.'},
+        {type:'h', text:'A quick worked example'},
+        {type:'p', text:'Say 40% of site visitors are mobile users, and 25% of all visitors click "buy". If mobile users click "buy" at a different rate than desktop users, that difference is exactly what conditional probability — P(buy | mobile) versus P(buy | desktop) — lets you measure and compare.'}
+      ],
+      [
+        {type:'h', text:'Bayes\' theorem, in plain terms'},
+        {type:'p', text:'Bayes\' theorem is simply a formula for flipping a conditional probability around: it lets you compute P(A|B) from P(B|A), P(A) and P(B). Written out: P(A|B) = [P(B|A) × P(A)] / P(B).'},
+        {type:'h', text:'Why the "base rate" matters so much'},
+        {type:'p', text:'Imagine a disease that affects 1 in 1,000 people, and a test that is 95% accurate. If someone tests positive, it is tempting to assume they are 95% likely to have the disease — but that ignores how rare the disease is to begin with. Because so many more healthy people are tested than sick ones, even a small false-positive rate produces more false alarms than true cases, so the real probability of having the disease given a positive test is usually far lower than 95%.'},
+        {type:'p', text:'This mistake — ignoring the base rate and focusing only on the test\'s accuracy — is common enough to have its own name, the base rate fallacy, and it is one of the most important intuitions probability gives you for interpreting any kind of test or screening result.'}
+      ]
+    ],
+    drill:[
+      {q:'A probability of 0.9 means an event is:', opts:['Impossible','Very unlikely','Very likely','Exactly half-likely'], a:2, ex:'Values close to 1 indicate high likelihood.'},
+      {q:'Flipping a coin twice, the two flips are:', opts:['Dependent','Independent','Mutually exclusive','Impossible'], a:1, ex:'The outcome of the first flip has no effect on the second.'},
+      {q:'P(A|B) is read as:', opts:['Probability of A and B together only','Probability of A given that B happened','Probability of A or B','Probability that neither happens'], a:1, ex:'The vertical bar denotes a condition: we already know B occurred.'},
+      {q:'If two events cannot happen at the same time, they are:', opts:['Independent','Identical','Mutually exclusive','Conditional'], a:2, ex:'Mutually exclusive events can never co-occur, e.g. rolling a 2 and a 5 on one die at once.'}
+    ]
+  },
+  { day:4, title:'Probability Distributions',
+    video:{channel:'StatQuest with Josh Starmer', url:'https://www.youtube.com/@statquest/search?query=probability%20distributions'},
+    pages:[
+      [
+        {type:'p', text:'A probability distribution describes how likely each possible value of a variable is. Distributions are either discrete (a finite, countable set of outcomes, like dice faces) or continuous (any value in a range, like height in centimeters).'},
+        {type:'h', text:'The uniform distribution'},
+        {type:'p', text:'A uniform distribution gives every outcome equal probability — a fair six-sided die gives each face a 1-in-6 chance, and a random number generator between 0 and 1 gives every value in that range equal likelihood. It is the simplest distribution, and a useful baseline for "no information favors one outcome over another."'},
+        {type:'h', text:'Why distributions matter in data science'},
+        {type:'p', text:'Almost every column in a dataset follows some distribution, and knowing its shape guides your next move: a heavily skewed "income" column might need a log transform before modeling; a roughly normal "test score" column makes certain statistical tests valid that would not apply otherwise.'}
+      ],
+      [
+        {type:'h', text:'The normal distribution'},
+        {type:'p', text:'The normal ("Gaussian") distribution is a symmetric bell curve that shows up constantly — measurement errors, heights, exam scores, and many natural processes cluster this way around a central mean. It is fully described by just two numbers: its mean (center) and standard deviation (spread).'},
+        {type:'ul', items:[
+          'About 68% of values fall within 1 standard deviation of the mean.',
+          'About 95% fall within 2 standard deviations.',
+          'About 99.7% fall within 3 standard deviations.'
+        ]},
+        {type:'p', text:'This "68-95-99.7 rule" is a fast way to judge whether a value is unusual: a data point more than 2–3 standard deviations from the mean is relatively rare under a normal distribution, which is one simple way analysts flag potential outliers.'},
+        {type:'h', text:'Skewed distributions'},
+        {type:'p', text:'Not every dataset is symmetric. A right-skewed distribution has a long tail stretching toward high values (common in income or house prices), which pulls the mean above the median. A left-skewed distribution has the opposite shape, with the tail stretching toward low values.'}
+      ],
+      [
+        {type:'h', text:'Other distributions worth knowing'},
+        {type:'ul', items:[
+          'Binomial — counts successes across a fixed number of yes/no trials, like how many of 100 website visitors convert.',
+          'Poisson — counts how many times a rare event happens in a fixed window, like customer support tickets per hour.',
+          'Exponential — models the waiting time between events, like the time between two website visits.'
+        ]},
+        {type:'p', text:'You will not need the formulas for these right away, but recognizing the shape of a problem — "this is a count of successes," "this is a waiting time" — helps you reach for the right statistical tool later, rather than defaulting to the normal distribution for everything.'},
+        {type:'h', text:'The z-score'},
+        {type:'p', text:'A z-score converts any value into "how many standard deviations away from the mean" it is: z = (value − mean) / standard deviation. A z-score of +2 means a value sits two standard deviations above the mean — under a normal distribution, that is already fairly unusual, which ties directly back to the 68-95-99.7 rule from page 2.'}
+      ]
+    ],
+    drill:[
+      {q:'The normal distribution is typically shaped like:', opts:['A straight line','A symmetric bell curve','A sharp spike at zero','A flat rectangle'], a:1, ex:'The classic "bell curve" is symmetric around its mean.'},
+      {q:'In a fair six-sided die roll, each outcome follows which kind of distribution?', opts:['Normal','Skewed','Uniform','Exponential'], a:2, ex:'A fair die gives every face equal (uniform) probability.'},
+      {q:'In a normal distribution, the mean and median are:', opts:['Always different','Usually equal','Unrelated','Always zero'], a:1, ex:'Symmetry means the mean and median coincide in a normal distribution.'},
+      {q:'A distribution with a long tail stretching to the right is called:', opts:['Left-skewed','Right-skewed','Symmetric','Uniform'], a:1, ex:'A long right tail pulls the mean above the median — right-skewed.'}
+    ]
+  },
+  { day:5, title:'Python Basics Refresher',
+    video:{channel:'freeCodeCamp.org', url:'https://www.youtube.com/@freecodecamp/search?query=python%20basics'},
+    pages:[
+      [
+        {type:'p', text:'Python has become the default language of data science because it reads almost like plain English while still being fast enough — with the right libraries — to crunch large datasets. Today is a refresher on the handful of core ideas that everything else in this plan builds on.'},
+        {type:'h', text:'Variables and data types'},
+        {type:'p', text:'A variable is a named location that stores a value, and that value can change. Python\'s core types include integers (whole numbers), floats (decimals), strings (text), and booleans (True/False).'},
+        {type:'code', text:"age = 29          # int\nprice = 19.99     # float\nname = 'Asha'     # string\nis_active = True  # bool"},
+        {type:'h', text:'Lists'},
+        {type:'p', text:'A list is an ordered, mutable collection — you can add, remove or change items after creating it. Lists are the simplest way to hold a column of numbers before you reach for NumPy or pandas on Day 6 and 7.'},
+        {type:'code', text:"scores = [80, 90, 70]\nscores.append(95)   # [80, 90, 70, 95]\nscores[0]            # 80 (first item, index 0)"}
+      ],
+      [
+        {type:'h', text:'Functions'},
+        {type:'p', text:'A function packages reusable logic under a name, so you do not repeat yourself. It is declared with the "def" keyword, and "return" sends back a result.'},
+        {type:'code', text:"def average(nums):\n    return sum(nums) / len(nums)\n\nscores = [80, 90, 70]\naverage(scores)   # 80.0"},
+        {type:'h', text:'Loops, briefly'},
+        {type:'p', text:'A "for" loop repeats an action once per item in a collection — useful when you need manual control, though in practice pandas and NumPy (coming up next) often let you skip writing loops entirely by operating on whole columns at once.'},
+        {type:'code', text:"total = 0\nfor s in scores:\n    total += s\ntotal   # 240"},
+        {type:'p', text:'Keep this day\'s three ideas — variables, lists, and functions — in mind as you move forward: NumPy arrays are a faster, specialized version of lists, and a pandas DataFrame is essentially a labeled collection of them.'}
+      ],
+      [
+        {type:'h', text:'Dictionaries'},
+        {type:'p', text:'A dictionary stores key-value pairs, which is often a more natural fit for real-world records than a plain list.'},
+        {type:'code', text:"student = {'name': 'Asha', 'score': 90}\nstudent['score']   # 90"},
+        {type:'h', text:'Conditionals'},
+        {type:'code', text:"score = 72\nif score >= 90:\n    grade = 'A'\nelif score >= 70:\n    grade = 'B'\nelse:\n    grade = 'C'\n# grade = 'B'"},
+        {type:'h', text:'List comprehensions and f-strings'},
+        {type:'p', text:'A list comprehension builds a new list in one readable line, and an f-string embeds variables directly inside text — both are used constantly in real data science code.'},
+        {type:'code', text:"doubled = [s * 2 for s in scores]       # [160, 180, 140]\nprint(f'Average score: {average(scores)}')  # Average score: 80.0"}
+      ]
+    ],
+    drill:[
+      {q:'In Python, which of these is a mutable, ordered collection of items?', opts:['int','list','float','bool'], a:1, ex:'Lists hold ordered items and can be changed after creation.'},
+      {q:'What does the function average(scores) return for scores = [80, 90, 70]?', opts:['70.0','80.0','240','90.0'], a:1, ex:'(80+90+70)/3 = 240/3 = 80.0.'},
+      {q:'Which keyword is used to define a function in Python?', opts:['func','def','function','lambda'], a:1, ex:'Python functions are declared with the "def" keyword.'},
+      {q:'len(scores) for scores = [80, 90, 70] returns:', opts:['2','3','240','80'], a:1, ex:'len() returns the number of items in the list, which is 3.'}
+    ]
+  },
+  { day:6, title:'NumPy Arrays',
+    video:{channel:'freeCodeCamp.org', url:'https://www.youtube.com/@freecodecamp/search?query=numpy%20arrays'},
+    pages:[
+      [
+        {type:'p', text:'NumPy is the foundation almost every other data science library in Python is built on. Its core object, the array, stores numbers in a fixed, typed grid — unlike a plain Python list, every element is the same type, which lets NumPy run math on the whole array at once, in fast compiled code instead of a slow Python loop.'},
+        {type:'h', text:'Creating and indexing arrays'},
+        {type:'code', text:"import numpy as np\n\narr = np.array([2, 4, 6, 8])\narr[0]        # 2  (first element)\narr[-1]       # 8  (last element)\narr[1:3]      # array([4, 6])  (a slice)"},
+        {type:'p', text:'Indexing and slicing work much like Python lists, but arrays also support multi-dimensional shapes — a 2D array behaves like a grid of rows and columns, which is exactly the structure a pandas DataFrame is built on top of.'}
+      ],
+      [
+        {type:'h', text:'Vectorized operations'},
+        {type:'p', text:'"Vectorized" means an operation is applied to every element at once, with no explicit loop in your code.'},
+        {type:'code', text:"arr = np.array([2, 4, 6])\narr + 10          # array([12, 14, 16])\narr * 2           # array([4, 8, 12])\narr.sum()         # 12\narr.mean()        # 4.0\narr.std()         # 1.63..."},
+        {type:'h', text:'Why it matters for performance'},
+        {type:'p', text:'On a dataset with a few thousand rows, a Python loop might feel instant either way — but on millions of rows, vectorized NumPy operations can be dozens of times faster, because the heavy lifting happens in optimized low-level code rather than one-step-at-a-time Python. This is the performance foundation that pandas, scikit-learn, and most other data science tools rely on under the hood.'}
+      ],
+      [
+        {type:'h', text:'Multi-dimensional arrays'},
+        {type:'p', text:'NumPy arrays are not limited to one dimension. A 2D array is a grid of rows and columns — the exact structure behind a grayscale image (pixel rows × pixel columns) or a simple data table.'},
+        {type:'code', text:"grid = np.array([[1, 2, 3], [4, 5, 6]])\ngrid.shape      # (2, 3)  — 2 rows, 3 columns\ngrid[1, 2]      # 6  — row 1, column 2"},
+        {type:'h', text:'Broadcasting'},
+        {type:'p', text:'Broadcasting lets NumPy apply an operation between arrays of different (but compatible) shapes without manually copying data — this is how "arr + 10" works even though 10 is a single number, not an array: NumPy stretches it to match every element automatically.'},
+        {type:'p', text:'Real-world example: a color image is often stored as a 3D array (height × width × color channels), and brightening every pixel is as simple as adding a number to the whole array — broadcasting applies it everywhere at once.'}
+      ]
+    ],
+    drill:[
+      {q:'The main advantage of a NumPy array over a plain Python list is:', opts:['It can store text only','Fast, vectorized numerical operations','It cannot be modified','It uses less disk space always'], a:1, ex:'NumPy applies operations across the whole array at once, in optimized compiled code.'},
+      {q:'For arr = np.array([2, 4, 6]), what does arr + 10 produce?', opts:['[2,4,6,10]','[12,14,16]','20','Error'], a:1, ex:'NumPy adds 10 to every element: array([12, 14, 16]).'},
+      {q:'arr.sum() for arr = np.array([2, 4, 6]) returns:', opts:['3','6','12','24'], a:2, ex:'2 + 4 + 6 = 12.'},
+      {q:'Which module is conventionally imported as "np"?', opts:['pandas','NumPy','matplotlib','scikit-learn'], a:1, ex:'The common convention is "import numpy as np".'}
+    ]
+  },
+  { day:7, title:'Pandas Series & DataFrames',
+    video:{channel:'codebasics', url:'https://www.youtube.com/@codebasics/search?query=pandas%20dataframe'},
+    pages:[
+      [
+        {type:'p', text:'pandas is the library that turns Python into a practical tool for working with tables of data. Its two core structures are the Series — a single labeled column — and the DataFrame, a full labeled table made of multiple Series side by side, much like a spreadsheet you can script.'},
+        {type:'code', text:"import pandas as pd\n\ndf = pd.DataFrame({\n    'name':  ['Asha', 'Rohan'],\n    'score': [80, 90]\n})\ndf['score']          # a Series: the score column\ndf['score'].mean()   # 85.0"},
+        {type:'h', text:'Loading real data'},
+        {type:'p', text:'Most projects start by reading data from a file rather than typing it by hand.'},
+        {type:'code', text:"df = pd.read_csv('sales.csv')\ndf.head()     # first 5 rows\ndf.info()     # column names, types, missing counts"}
+      ],
+      [
+        {type:'h', text:'Selecting and creating columns'},
+        {type:'p', text:'Square brackets select a column by name, and you can create a new column the same way, often computed from existing ones.'},
+        {type:'code', text:"df['revenue'] = df['price'] * df['quantity']"},
+        {type:'h', text:'Grouping and aggregating'},
+        {type:'p', text:'groupby() splits rows into groups by a shared value, so you can aggregate within each group — one of the most common operations in real analysis.'},
+        {type:'code', text:"df.groupby('region')['revenue'].sum()\n# region\n# North    12000\n# South     9500"},
+        {type:'p', text:'Once you are comfortable selecting columns, computing new ones, and grouping, you have covered perhaps 80% of what day-to-day pandas work actually looks like — the rest of this plan builds on exactly these moves.'}
+      ],
+      [
+        {type:'h', text:'Combining tables'},
+        {type:'p', text:'Real datasets are often split across multiple tables — customers in one, orders in another. merge() joins them on a shared column, much like a SQL join.'},
+        {type:'code', text:"orders = pd.merge(customers, orders, on='customer_id')"},
+        {type:'h', text:'Sorting and counting'},
+        {type:'code', text:"df.sort_values('revenue', ascending=False)   # biggest revenue first\ndf['region'].value_counts()                  # count of rows per region"},
+        {type:'h', text:'Pivot tables'},
+        {type:'p', text:'pivot_table() reshapes data so one column\'s values become new columns — useful for building summary tables, such as total revenue by region and month side by side, in a single line.'},
+        {type:'code', text:"df.pivot_table(values='revenue', index='region', columns='month', aggfunc='sum')"}
+      ]
+    ],
+    drill:[
+      {q:'A pandas DataFrame is best described as:', opts:['A single number','A labeled, two-dimensional table','A plotting function','A type of loop'], a:1, ex:'A DataFrame holds rows and labeled columns, like a spreadsheet.'},
+      {q:'df[\'score\'] selects:', opts:['A single cell','The row labeled "score"','The column named "score"','The whole DataFrame'], a:2, ex:'Bracket notation with a column name selects that column as a Series.'},
+      {q:'For scores [80, 90], df[\'score\'].mean() equals:', opts:['80','85','90','170'], a:1, ex:'(80+90)/2 = 85.'},
+      {q:'A pandas Series is best described as:', opts:['A 2D table','A single labeled column of data','A chart type','A database connection'], a:1, ex:'A Series is one labeled, one-dimensional array — a single DataFrame column.'}
+    ]
+  },
+  { day:8, title:'Data Cleaning',
+    video:{channel:'codebasics', url:'https://www.youtube.com/@codebasics/search?query=data%20cleaning'},
+    pages:[
+      [
+        {type:'p', text:'Real-world data is almost never ready to analyze straight away. It arrives with gaps, typos, duplicate entries and inconsistent formats, often because it was entered by hand, merged from several systems, or collected by sensors that occasionally fail. Cleaning is the unglamorous but essential step that comes before any trustworthy exploration or modeling.'},
+        {type:'h', text:'Handling missing values'},
+        {type:'code', text:"df.isna().sum()        # count missing values per column\ndf.dropna()            # remove rows with any missing value\ndf.fillna(0)           # fill missing values with 0\ndf['age'].fillna(df['age'].mean())  # fill with the column mean"},
+        {type:'p', text:'Dropping rows is simplest but throws away data — sometimes a lot of it. Filling in a value (the mean, median, or a sensible default) keeps more data but introduces an assumption, so the right choice depends on how much is missing and why.'}
+      ],
+      [
+        {type:'h', text:'Duplicates and data types'},
+        {type:'code', text:"df.drop_duplicates()                 # remove duplicate rows\ndf['price'].astype(float)            # fix a column's data type\ndf['date'] = pd.to_datetime(df['date'])  # parse text as dates"},
+        {type:'p', text:'A column of prices stored as text (like "19.99" with quotes) cannot be averaged until it is converted to a numeric type — a very common first fix. Dates stored as plain text cause the same problem for any time-based analysis.'},
+        {type:'h', text:'A simple cleaning checklist'},
+        {type:'ul', items:[
+          'Check shape and column types with df.info().',
+          'Count missing values per column and decide: drop or fill?',
+          'Remove exact duplicate rows.',
+          'Fix any column whose type does not match its content.',
+          'Re-check summary statistics after each fix to confirm nothing looks wrong.'
+        ]}
+      ],
+      [
+        {type:'h', text:'Handling outliers'},
+        {type:'p', text:'An outlier detected during EDA still needs a decision: is it a data entry error (a height of "1800 cm") that should be fixed or removed, or a genuine extreme value (a billionaire\'s income in a salary dataset) that should be kept? The IQR rule flags values below Q1 − 1.5×IQR or above Q3 + 1.5×IQR as candidates to investigate.'},
+        {type:'h', text:'Winsorizing, a gentler alternative'},
+        {type:'p', text:'Instead of deleting outliers outright, winsorizing caps them at a reasonable boundary (e.g. replacing anything above the 99th percentile with the 99th percentile value itself) — keeping the row in the dataset while limiting its distorting effect on statistics like the mean.'},
+        {type:'h', text:'Validation checks'},
+        {type:'ul', items:[
+          'Range checks — a percentage should not be negative or over 100.',
+          'Type checks — a "date joined" column should actually parse as a date.',
+          'Consistency checks — "end date" should not come before "start date".'
+        ]}
+      ]
+    ],
+    drill:[
+      {q:'Which pandas call counts missing values in each column?', opts:['df.sum()','df.isna().sum()','df.mean()','df.duplicated()'], a:1, ex:'isna() flags missing cells as True/False, and sum() totals them per column.'},
+      {q:'df.drop_duplicates() is used to:', opts:['Delete all rows','Remove duplicate rows','Sort the DataFrame','Rename columns'], a:1, ex:'It keeps only the first occurrence of each duplicated row by default.'},
+      {q:'df.fillna(0) replaces missing values with:', opts:['The column mean','The string "NaN"','Zero','Nothing — it deletes them'], a:2, ex:'fillna(0) fills every missing cell with the value 0.'},
+      {q:'Why clean data before modeling?', opts:['Models run faster on any messy data','Missing or wrong values can mislead the analysis','It is not actually necessary','It only matters for plotting'], a:1, ex:'Dirty data produces biased statistics and unreliable models.'}
+    ]
+  },
+  { day:9, title:'Data Visualization Principles',
+    video:{channel:'codebasics', url:'https://www.youtube.com/@codebasics/search?query=data%20visualization'},
+    pages:[
+      [
+        {type:'p', text:'A good chart answers a question faster than a table of numbers ever could. Choosing the right chart starts with asking what job it needs to do — comparing categories, showing a trend, revealing a relationship, or describing a single variable\'s shape.'},
+        {type:'h', text:'Matching chart to job'},
+        {type:'ul', items:[
+          'Comparison across categories → bar chart (e.g. sales by product).',
+          'Trend over time → line chart (e.g. monthly revenue).',
+          'Relationship between two numeric variables → scatter plot (e.g. height vs weight).',
+          'Shape or spread of one variable → histogram (e.g. distribution of test scores).'
+        ]},
+        {type:'p', text:'Picking the wrong chart type for the job — say, a line chart for unordered categories — doesn\'t just look odd, it can actively mislead a reader into seeing a trend that is not really there.'}
+      ],
+      [
+        {type:'h', text:'Design principles that keep charts honest'},
+        {type:'ul', items:[
+          'Start bar chart axes at zero — truncating the baseline exaggerates small differences.',
+          'Label axes and units clearly; a reader should never have to guess what a number means.',
+          'Keep colors meaningful — use them to distinguish categories, not just to decorate.',
+          'Avoid 3D effects and excessive decoration, which distort how big a bar or slice actually looks.'
+        ]},
+        {type:'p', text:'The goal of a chart in data science is almost never to impress — it is to let someone see a pattern, a trend, or an outlier faster than they could by reading numbers in a table. Every design choice should serve that goal first.'}
+      ],
+      [
+        {type:'h', text:'Chart types for deeper exploration'},
+        {type:'ul', items:[
+          'Boxplot — summarizes a numeric variable\'s median, quartiles and outliers in one compact shape.',
+          'Heatmap — uses color intensity to show a matrix of values at a glance, often used for correlation between many variables at once.',
+          'Pair plot — a grid of small scatter plots showing every pair of numeric variables together, useful for spotting relationships early in EDA.'
+        ]},
+        {type:'h', text:'The common tools'},
+        {type:'p', text:'In Python, matplotlib is the foundational plotting library, and seaborn builds on it with better defaults and statistical charts out of the box. For dashboards meant for a non-technical audience, tools like Tableau or Power BI offer drag-and-drop, interactive charts without writing code — useful for the "communicate" step of the workflow from Day 1.'}
+      ]
+    ],
+    drill:[
+      {q:'To compare sales across five product categories, the best chart is usually a:', opts:['Line chart','Bar chart','Scatter plot','Pie of pies'], a:1, ex:'Bar charts are well suited to comparing discrete categories.'},
+      {q:'To show how temperature changes over a year, you would use a:', opts:['Bar chart','Line chart','Scatter plot','Donut chart'], a:1, ex:'Line charts best express trends across a continuous axis like time.'},
+      {q:'To explore the relationship between height and weight, use a:', opts:['Line chart','Bar chart','Scatter plot','Pie chart'], a:2, ex:'Scatter plots show how two numeric variables relate, point by point.'},
+      {q:'A key reason to visualize data before modeling is to:', opts:['Make the report longer','Spot patterns and outliers early','Replace the need for statistics','Avoid writing any code'], a:1, ex:'Visualization often reveals issues and patterns that summary numbers alone miss.'}
+    ]
+  },
+  { day:10, title:'Exploratory Data Analysis (EDA)',
+    video:{channel:'codebasics', url:'https://www.youtube.com/@codebasics/search?query=exploratory%20data%20analysis'},
+    pages:[
+      [
+        {type:'p', text:'Exploratory Data Analysis (EDA) is the practice of summarizing and visualizing a dataset before committing to any modeling approach. It is where statistics (Days 2–4), Python tools (Days 5–8), and visualization (Day 9) all come together in one habit.'},
+        {type:'h', text:'The questions EDA tries to answer'},
+        {type:'ul', items:[
+          'What does each column look like — numeric, categorical, dates, text?',
+          'How much data is missing, and where?',
+          'What is the typical value and spread of each numeric column?',
+          'Are there any extreme or suspicious values?',
+          'Do any variables appear to move together?'
+        ]},
+        {type:'code', text:"df.describe()      # count, mean, std, min, max, quartiles\ndf.hist()          # histogram of every numeric column"}
+      ],
+      [
+        {type:'h', text:'Spotting outliers and relationships'},
+        {type:'p', text:'A boxplot or histogram often reveals outliers instantly — a bar or point sitting far away from the rest. A scatter plot or a correlation matrix shows whether two numeric variables tend to move together, which hints at which features might be useful before you even build a model.'},
+        {type:'h', text:'From exploration to hypothesis'},
+        {type:'p', text:'EDA\'s real output is not just charts — it is a set of informed hypotheses: "sales seem higher on weekends," "missing income values cluster among younger customers," "this one sensor reading is clearly broken." Those hypotheses guide what you clean further, what features you engineer, and what kind of model is even worth trying in the machine learning days ahead.'}
+      ],
+      [
+        {type:'h', text:'A mini EDA walkthrough'},
+        {type:'p', text:'Imagine an e-commerce orders dataset. df.info() shows 50,000 rows and reveals that "discount_code" is missing for 80% of orders — probably because most orders simply had no discount applied, not a data error. df.describe() shows "order_value" has a mean of ₹1,200 but a max of ₹95,000, which is worth a closer look.'},
+        {type:'p', text:'A histogram of order_value confirms it is heavily right-skewed, with a handful of very large bulk orders. A boxplot by region shows the South region has a noticeably higher median order value than the others. A correlation check shows "items_in_cart" and "order_value" move together strongly, which makes intuitive sense.'},
+        {type:'h', text:'Hypotheses this generates'},
+        {type:'ul', items:[
+          'The large orders may be wholesale/bulk buyers and might deserve separate analysis from retail customers.',
+          'The South region\'s higher order value might be worth investigating for a regional campaign.',
+          'Since cart size predicts order value so strongly, it could be a genuinely useful feature for a later regression model.'
+        ]}
+      ]
+    ],
+    drill:[
+      {q:'EDA is mainly performed:', opts:['After deploying a model','Before modeling, to understand the data','Only on text data','Instead of cleaning data'], a:1, ex:'EDA comes early, to understand data before committing to a modeling approach.'},
+      {q:'Which is a typical EDA activity?', opts:['Plotting histograms of each variable','Deploying the model to production','Writing the final report only','Deleting all the data'], a:0, ex:'Histograms and summary stats help you understand each variable\'s distribution.'},
+      {q:'An unusually large value far from the rest of the data is called a(n):', opts:['Mode','Outlier','Median','Index'], a:1, ex:'Outliers are extreme values that EDA helps surface for review.'},
+      {q:'One goal of EDA is to:', opts:['Guarantee a perfect model','Form hypotheses about relationships in the data','Avoid using any statistics','Replace the test set'], a:1, ex:'EDA helps generate informed hypotheses that later analysis or modeling can test.'}
+    ]
+  },
+  { day:11, title:'Introduction to Machine Learning',
+    video:{channel:'StatQuest with Josh Starmer', url:'https://www.youtube.com/@statquest/search?query=machine%20learning'},
+    pages:[
+      [
+        {type:'p', text:'Machine learning fits a model to data so it can make predictions on new, unseen examples — rather than following rules a person wrote by hand. The inputs used to make a prediction are called features; the thing being predicted is the label or target.'},
+        {type:'h', text:'Supervised vs unsupervised learning'},
+        {type:'ul', items:[
+          'Supervised learning — trains on labeled examples (features + the correct answer), e.g. predicting a house price from its size and location.',
+          'Unsupervised learning — finds structure in unlabeled data, e.g. grouping customers into segments with no predefined categories.'
+        ]},
+        {type:'p', text:'Supervised learning is by far the more common starting point, because it has a clear, measurable goal: did the prediction match the true label or not? That clarity is what makes it possible to compute the evaluation metrics you will learn about on Day 15.'}
+      ],
+      [
+        {type:'h', text:'Regression vs classification'},
+        {type:'p', text:'Within supervised learning, the target variable\'s type decides which branch you are in. Regression predicts a continuous number, like a price, a temperature, or a time. Classification predicts a category, like spam vs not-spam, or which of three customer tiers someone belongs to.'},
+        {type:'h', text:'The general model lifecycle'},
+        {type:'ul', items:[
+          'Split data into a training set and a test set.',
+          'Train (fit) the model on the training set only.',
+          'Evaluate it on the test set, which it has never seen.',
+          'Tune or try a different approach if performance is not good enough.',
+          'Deploy the model so it can make predictions on new, real-world data.'
+        ]},
+        {type:'p', text:'Days 12 through 17 walk through the specific algorithms behind this lifecycle — linear regression, logistic regression, decision trees, evaluation metrics, overfitting, and clustering — each a different tool for a different kind of problem.'}
+      ],
+      [
+        {type:'h', text:'Beyond supervised and unsupervised'},
+        {type:'p', text:'Two other paradigms are worth knowing by name. Semi-supervised learning trains on a small amount of labeled data plus a larger pool of unlabeled data — useful when labeling is expensive. Reinforcement learning trains an agent to take actions in an environment to maximize a reward over time, the approach behind systems that learn to play games or control robots through trial and error.'},
+        {type:'h', text:'No single algorithm always wins'},
+        {type:'p', text:'A principle sometimes called the "no free lunch" idea: no one algorithm is best for every problem. A simple model might beat a complex one on a small, clean dataset, while a complex model might be necessary for a huge, messy one. This is why Days 12–19 introduce several different algorithms — part of the skill is learning to match the tool to the problem, and to actually test more than one before deciding.'}
+      ]
+    ],
+    drill:[
+      {q:'In machine learning, the variables used to make a prediction are called:', opts:['Labels','Features','Residuals','Clusters'], a:1, ex:'Features are the input variables fed into a model.'},
+      {q:'The value a supervised model is trying to predict is called the:', opts:['Feature','Label/target','Epoch','Cluster'], a:1, ex:'The label (or target) is the known correct answer used during training.'},
+      {q:'Grouping similar customers without using predefined labels is an example of:', opts:['Supervised learning','Unsupervised learning','Regression','Classification'], a:1, ex:'No labels are used — the model finds structure on its own, i.e. unsupervised learning.'},
+      {q:'A model that predicts "spam" or "not spam" is doing:', opts:['Regression','Clustering','Classification','Dimensionality reduction'], a:2, ex:'Predicting a category (spam/not spam) is a classification task.'}
+    ]
+  },
+  { day:12, title:'Linear Regression',
+    video:{channel:'StatQuest with Josh Starmer', url:'https://www.youtube.com/@statquest/search?query=linear%20regression'},
+    pages:[
+      [
+        {type:'p', text:'Linear regression is usually the first algorithm anyone learns, because it is simple, fast, and surprisingly effective for many real problems. It fits a straight line through the data to predict a continuous number, of the form y = mx + c.'},
+        {type:'h', text:'Reading the equation'},
+        {type:'ul', items:[
+          '"m" is the slope — how much y changes for every one-unit increase in x.',
+          '"c" is the intercept — the predicted value of y when x is zero.',
+          'With more than one feature, the same idea extends to y = m₁x₁ + m₂x₂ + ... + c.'
+        ]},
+        {type:'p', text:'Example: if a model predicting house price from size gives y = 5000x + 20000, each extra square foot adds roughly ₹5000 to the predicted price, and a (hypothetical) zero-size house would be predicted at the ₹20000 baseline.'}
+      ],
+      [
+        {type:'h', text:'How the "best" line is chosen'},
+        {type:'p', text:'Among every possible line, linear regression picks the one that minimizes the total squared error — the sum of (actual − predicted)² across all data points. Squaring the errors before summing them penalizes large misses more than small ones, and keeps positive and negative errors from canceling out.'},
+        {type:'h', text:'Where it struggles'},
+        {type:'ul', items:[
+          'It assumes a roughly linear relationship — a strongly curved pattern will fit poorly.',
+          'It is sensitive to outliers, since squared error punishes big misses heavily.',
+          'It can extrapolate badly outside the range of the training data.'
+        ]},
+        {type:'p', text:'Despite these limits, linear regression remains a strong baseline: fast to train, easy to interpret, and a useful first model to beat before trying anything more complex.'}
+      ],
+      [
+        {type:'h', text:'Multiple linear regression'},
+        {type:'p', text:'Most real problems use more than one feature, extending the formula to y = m₁x₁ + m₂x₂ + ... + c. Each coefficient is interpreted "holding all other features constant" — e.g. in a house-price model with both size and age as features, the size coefficient tells you the price change per extra square foot, assuming the house\'s age stays the same.'},
+        {type:'h', text:'R², a goodness-of-fit measure'},
+        {type:'p', text:'R² (R-squared) measures what share of the variation in the target the model explains, from 0 (explains nothing) to 1 (explains everything perfectly). An R² of 0.8 means the model explains 80% of the variation in the target — a quick way to judge how well a regression fits, though it should never be the only metric you check.'},
+        {type:'h', text:'A caution: multicollinearity'},
+        {type:'p', text:'When two features are highly correlated with each other (like "size in square feet" and "number of rooms"), their individual coefficients become unstable and hard to interpret — a problem known as multicollinearity. It does not necessarily hurt predictions, but it does hurt your ability to say which feature really matters.'}
+      ]
+    ],
+    drill:[
+      {q:'Linear regression is used to predict:', opts:['A category','A continuous numeric value','A cluster id','An image label'], a:1, ex:'Linear regression outputs a continuous number, like price or temperature.'},
+      {q:'The "best fit" line in linear regression is chosen to:', opts:['Maximize the slope','Minimize total squared error','Pass through every point exactly','Maximize the intercept'], a:1, ex:'Ordinary least squares picks the line minimizing the sum of squared errors.'},
+      {q:'In y = mx + c, "m" represents the:', opts:['Intercept','Slope','Error term','Sample size'], a:1, ex:'"m" is the slope — how much y changes per unit increase in x.'},
+      {q:'Linear regression assumes the relationship between features and target is roughly:', opts:['Linear','Circular','Random','Categorical'], a:0, ex:'Linear regression models a straight-line (linear) relationship.'}
+    ]
+  },
+  { day:13, title:'Logistic Regression',
+    video:{channel:'StatQuest with Josh Starmer', url:'https://www.youtube.com/@statquest/search?query=logistic%20regression'},
+    pages:[
+      [
+        {type:'p', text:'Despite the name, logistic regression is a classification method, not a regression one. It answers questions like "will this customer churn?" or "is this email spam?" — where the target is a category, not a number.'},
+        {type:'h', text:'Why not just use linear regression?'},
+        {type:'p', text:'A straight line can predict values far below 0 or above 1, which makes no sense for a probability. Logistic regression fixes this by passing the linear combination of features through a sigmoid (S-shaped) curve, which squashes any input into a value strictly between 0 and 1 — a usable probability.'},
+        {type:'code', text:"sigmoid(z) = 1 / (1 + e^(-z))\n# large positive z  -> probability near 1\n# large negative z  -> probability near 0\n# z = 0             -> probability = 0.5"}
+      ],
+      [
+        {type:'h', text:'From probability to a decision'},
+        {type:'p', text:'The model\'s raw output is a probability, e.g. "73% likely to churn." A decision threshold, commonly 0.5, converts that into a final class: probability above the threshold → positive class, below → negative class. That threshold can be moved — lowering it to catch more positives at the cost of more false alarms, or raising it for the opposite trade-off.'},
+        {type:'h', text:'A worked example'},
+        {type:'p', text:'Predicting pass/fail from hours studied: 1 hour of study might give a predicted probability of passing around 0.2 (fail), while 6 hours might give 0.85 (pass). The decision boundary is the study-hours value where the predicted probability crosses 0.5.'},
+        {type:'p', text:'Like linear regression, logistic regression draws a boundary that is linear in the features — it works well when classes are roughly separable by a straight line (or plane), but struggles with more tangled, non-linear boundaries, which is where decision trees, coming up tomorrow, often do better.'}
+      ],
+      [
+        {type:'h', text:'Odds and log-odds'},
+        {type:'p', text:'Logistic regression is actually fitting a straight line to the log-odds of the outcome, not the probability directly — which is why the probability itself comes out curved (the sigmoid shape) once converted back. Odds express the same information differently: odds of 3 means an event is three times more likely to happen than not, equivalent to a probability of 0.75.'},
+        {type:'h', text:'Beyond two classes'},
+        {type:'p', text:'Logistic regression is naturally binary (two classes), but it extends to multi-class problems in two common ways: one-vs-rest trains one binary model per class ("is it class A or not?", "is it class B or not?"...) and picks the highest-confidence one, while softmax regression generalizes the sigmoid directly to output probabilities across all classes at once, summing to 1.'}
+      ]
+    ],
+    drill:[
+      {q:'Logistic regression is primarily used for:', opts:['Continuous prediction','Classification','Clustering','Dimensionality reduction'], a:1, ex:'It predicts class probabilities, making it a classification tool.'},
+      {q:'Logistic regression outputs a value between:', opts:['−1 and 1','0 and 1','0 and 100','−100 and 100'], a:1, ex:'The sigmoid function squashes outputs into the 0–1 probability range.'},
+      {q:'A common default threshold for converting probability to a class is:', opts:['0.1','0.5','0.9','1.0'], a:1, ex:'Probabilities above 0.5 are typically classified as the positive class.'},
+      {q:'The function that converts a raw score into a 0–1 probability in logistic regression is the:', opts:['Mean function','Sigmoid function','Median function','Variance function'], a:1, ex:'The sigmoid (logistic) function maps any real number into the 0–1 range.'}
+    ]
+  },
+  { day:14, title:'Decision Trees',
+    video:{channel:'StatQuest with Josh Starmer', url:'https://www.youtube.com/@statquest/search?query=decision%20tree'},
+    pages:[
+      [
+        {type:'p', text:'A decision tree makes predictions the way a person might reason through a flowchart of yes/no questions. It repeatedly splits the data on feature thresholds, forming branches that lead down to a prediction at each leaf.'},
+        {type:'h', text:'A worked example: loan approval'},
+        {type:'ul', items:[
+          'Root question: Is annual income above ₹5,00,000?',
+          '→ No: Is credit score above 700? → Yes: Approve. → No: Reject.',
+          '→ Yes: Approve (regardless of credit score, in this simplified example).'
+        ]},
+        {type:'p', text:'Each question is a node, each branch is an answer, and each final box (Approve / Reject) is a leaf — the tree\'s terminal prediction. The algorithm itself decides which feature to split on and at what threshold, choosing the split that most cleanly separates the outcomes at each step.'}
+      ],
+      [
+        {type:'h', text:'Strengths and weaknesses'},
+        {type:'p', text:'Decision trees are easy to interpret and explain — you can literally draw the flowchart for a non-technical audience. They also handle both numeric and categorical features naturally, with no need for scaling.'},
+        {type:'p', text:'Their main weakness is overfitting: a tree allowed to grow very deep can create a branch for nearly every individual training example, achieving near-perfect training accuracy while generalizing poorly to new data — exactly the overfitting pattern covered on Day 16.'},
+        {type:'h', text:'Looking ahead: ensembles'},
+        {type:'p', text:'In practice, single decision trees are often combined into ensembles — random forests and gradient-boosted trees average or combine many trees together, which usually performs far better than any one tree alone while keeping much of the same interpretability.'}
+      ],
+      [
+        {type:'h', text:'Random forests'},
+        {type:'p', text:'A random forest trains many decision trees, each on a random subset of the data and features, then lets them vote (classification) or average their predictions (regression). Because each tree makes somewhat different mistakes, averaging them cancels out a lot of the overfitting any single deep tree would suffer from.'},
+        {type:'h', text:'Gradient boosting'},
+        {type:'p', text:'Boosting takes a different approach: it builds trees one at a time, where each new tree focuses specifically on correcting the mistakes of the trees built before it. Boosted tree libraries like XGBoost and LightGBM are among the most consistently strong performers on structured, tabular data in real-world competitions and production systems.'},
+        {type:'p', text:'The trade-off for both ensemble approaches: you give up some of a single tree\'s easy "draw the flowchart" interpretability in exchange for meaningfully better, more robust predictions.'}
+      ]
+    ],
+    drill:[
+      {q:'A decision tree makes predictions by:', opts:['Fitting a single straight line','Splitting data on feature thresholds into branches','Grouping points by distance only','Measuring correlation'], a:1, ex:'Trees repeatedly split on feature conditions until reaching a leaf prediction.'},
+      {q:'One advantage of decision trees is that they are:', opts:['Impossible to interpret','Easy to interpret and visualize','Only usable for images','Always perfectly accurate'], a:1, ex:'The branching structure is easy to read and explain to non-experts.'},
+      {q:'A very deep decision tree is at risk of:', opts:['Underfitting','Overfitting','Having no parameters','Being unusable for classification'], a:1, ex:'Deep trees can memorize training data, including its noise.'},
+      {q:'The endpoint of a branch in a decision tree, holding the final prediction, is called a:', opts:['Root','Leaf','Edge','Cluster'], a:1, ex:'Leaves are the terminal nodes that output the tree\'s prediction.'}
+    ]
+  },
+  { day:15, title:'Model Evaluation Metrics',
+    video:{channel:'StatQuest with Josh Starmer', url:'https://www.youtube.com/@statquest/search?query=model%20evaluation%20metrics'},
+    pages:[
+      [
+        {type:'p', text:'Training a model is only half the job — you also need an honest way to judge whether it is any good. Accuracy, the share of correct predictions overall, is the most intuitive metric, but it can be dangerously misleading on imbalanced data.'},
+        {type:'h', text:'The confusion matrix'},
+        {type:'p', text:'A confusion matrix breaks predictions into four buckets: true positives (correctly predicted positive), true negatives (correctly predicted negative), false positives (predicted positive but actually negative), and false negatives (predicted negative but actually positive). Every other classification metric is built from these four numbers.'},
+        {type:'p', text:'Example: imagine a rare disease that affects 1% of patients. A model that always predicts "no disease" would be 99% accurate — and completely useless, since it never finds a single real case. This is exactly why accuracy alone is not enough on imbalanced data.'}
+      ],
+      [
+        {type:'h', text:'Precision and recall'},
+        {type:'ul', items:[
+          'Precision — of everyone the model flagged as positive, how many actually were? (true positives / predicted positives)',
+          'Recall — of everyone who was actually positive, how many did the model catch? (true positives / actual positives)'
+        ]},
+        {type:'p', text:'In the disease example, recall matters enormously — missing a real case (a false negative) could be far costlier than a false alarm. In a spam filter, precision often matters more — wrongly binning an important email as spam (a false positive) is more annoying than missing one spam message.'},
+        {type:'h', text:'Balancing the two'},
+        {type:'p', text:'Precision and recall usually trade off against each other: raising the classification threshold tends to increase precision but lower recall, and vice versa. The F1 score (the harmonic mean of the two) is a common way to summarize both into a single number when neither clearly matters more than the other.'}
+      ],
+      [
+        {type:'h', text:'ROC curves and AUC'},
+        {type:'p', text:'A ROC curve plots the trade-off between catching real positives and raising false alarms as the decision threshold changes, across every possible threshold at once. AUC (area under that curve) condenses this into a single score from 0.5 (no better than guessing) to 1.0 (perfect separation) — a popular single-number way to compare classifiers independent of any one chosen threshold.'},
+        {type:'h', text:'Cross-validation'},
+        {type:'p', text:'A single train/test split can be lucky or unlucky, depending on which rows happened to land in the test set. k-fold cross-validation splits the data into k equal parts, trains on k−1 of them and tests on the remaining one, and repeats this k times so every part gets a turn as the test set. Averaging the k results gives a far more reliable estimate of how a model will really perform than one single split.'}
+      ]
+    ],
+    drill:[
+      {q:'Accuracy measures:', opts:['The share of correct predictions overall','Only false positives','Only false negatives','The size of the training set'], a:0, ex:'Accuracy = correct predictions / total predictions.'},
+      {q:'A model that predicts "no disease" for every patient on a rare-disease dataset can still have high:', opts:['Precision','Recall','Accuracy','All of the above'], a:2, ex:'If the disease is rare, predicting "no" for everyone can still score high accuracy while missing all real cases.'},
+      {q:'Precision answers the question:', opts:['Of all actual positives, how many did we find?','Of all predicted positives, how many were correct?','How fast is the model?','How many features were used?'], a:1, ex:'Precision = true positives / all predicted positives.'},
+      {q:'Recall answers the question:', opts:['Of all actual positives, how many did we correctly find?','Of all predictions, how many were negative?','How interpretable is the model?','How large is the dataset?'], a:0, ex:'Recall = true positives / all actual positives.'}
+    ]
+  },
+  { day:16, title:'Overfitting, Underfitting & Regularization',
+    video:{channel:'StatQuest with Josh Starmer', url:'https://www.youtube.com/@statquest/search?query=overfitting%20regularization'},
+    pages:[
+      [
+        {type:'p', text:'A model\'s real job is to generalize — to perform well on new data it has never seen, not just the data it trained on. Two failure modes work against that goal from opposite directions.'},
+        {type:'h', text:'Overfitting'},
+        {type:'p', text:'Overfitting means a model has memorized the training data, including its random noise and quirks, rather than learning the real underlying pattern. The telltale sign is a big gap between training performance (very high) and test performance (noticeably lower) — the Day 14 example of an overly deep decision tree is a classic case.'},
+        {type:'h', text:'Underfitting'},
+        {type:'p', text:'Underfitting means a model is too simple to capture the real pattern at all, and performs poorly on both the training data and the test data. A straight line forced onto a strongly curved relationship is a typical underfitting example.'}
+      ],
+      [
+        {type:'h', text:'The bias-variance tradeoff'},
+        {type:'p', text:'This balance between underfitting (too simple, high "bias") and overfitting (too flexible, high "variance") is known as the bias-variance tradeoff. The goal is a model complex enough to capture the real pattern, but not so complex it chases noise.'},
+        {type:'h', text:'Regularization and other fixes'},
+        {type:'ul', items:[
+          'Regularization — adds a penalty for excessive model complexity, discouraging the model from relying too heavily on any single feature.',
+          'More training data — often the single most effective fix for overfitting, if more is available.',
+          'A simpler model or fewer features — directly reduces the model\'s capacity to memorize noise.',
+          'Cross-validation — repeatedly testing on different held-out slices of data gives a more reliable read on whether a model generalizes well.'
+        ]},
+        {type:'p', text:'In practice, model tuning is largely the process of watching this training/test gap and adjusting complexity until it stays small while test performance stays as high as possible.'}
+      ],
+      [
+        {type:'h', text:'L1 vs L2 regularization'},
+        {type:'p', text:'Two common regularization styles penalize complexity differently. L2 (Ridge) shrinks all coefficients toward zero smoothly, keeping every feature but reducing its influence. L1 (Lasso) can shrink some coefficients all the way to exactly zero, effectively removing less useful features from the model entirely — a built-in form of feature selection.'},
+        {type:'h', text:'Learning curves as a diagnostic'},
+        {type:'p', text:'A learning curve plots model performance against the amount of training data used. If training and test performance are both low and close together, more data likely will not help much — the model itself is too simple (underfitting). If training performance is high but test performance lags behind and the gap is shrinking slowly as data grows, more data (or regularization) is likely to help — the classic overfitting signature.'}
+      ]
+    ],
+    drill:[
+      {q:'A model with very high training accuracy but low test accuracy is likely:', opts:['Underfit','Overfit','Perfectly balanced','Not trained yet'], a:1, ex:'A big gap between training and test performance is the classic sign of overfitting.'},
+      {q:'A model that performs poorly on both training and test data is likely:', opts:['Overfit','Underfit','Perfectly tuned','Unsupervised'], a:1, ex:'Poor performance everywhere suggests the model is too simple — underfitting.'},
+      {q:'Regularization is a technique used to:', opts:['Increase model complexity','Reduce overfitting by penalizing complexity','Speed up data loading','Replace the test set'], a:1, ex:'Regularization adds a penalty that discourages overly complex models.'},
+      {q:'The balance between underfitting and overfitting is often called the:', opts:['Precision-recall tradeoff','Bias-variance tradeoff','Mean-median tradeoff','Train-test split'], a:1, ex:'This balance is known as the bias-variance tradeoff.'}
+    ]
+  },
+  { day:17, title:'Clustering with k-means',
+    video:{channel:'StatQuest with Josh Starmer', url:'https://www.youtube.com/@statquest/search?query=k-means%20clustering'},
+    pages:[
+      [
+        {type:'p', text:'Not every problem comes with labels to learn from. k-means is the classic unsupervised algorithm for grouping unlabeled data into k clusters, based purely on how similar points are to each other.'},
+        {type:'h', text:'How the algorithm works'},
+        {type:'ul', items:[
+          'Choose k, the number of clusters, and place k initial centroids (cluster centers).',
+          'Assign every point to its nearest centroid.',
+          'Recompute each centroid as the average position of the points now assigned to it.',
+          'Repeat the assign-and-update steps until the clusters stop changing.'
+        ]},
+        {type:'p', text:'The process is intuitive: points gradually settle into tight, sensible groups, each one pulled toward its own centroid, as the centroids themselves drift toward the center of their assigned points.'}
+      ],
+      [
+        {type:'h', text:'Choosing k'},
+        {type:'p', text:'Unlike supervised learning, there is no single "correct" k handed to you — it has to be chosen. A common approach, the elbow method, plots how much error drops as k increases, and looks for the point where adding more clusters stops helping much (the "elbow" in the curve).'},
+        {type:'h', text:'Practical uses and limitations'},
+        {type:'ul', items:[
+          'Customer segmentation — grouping customers by purchasing behavior for targeted marketing.',
+          'Document or image grouping — clustering similar items without manual labeling.',
+          'Anomaly hints — points far from every centroid can be worth a closer look.'
+        ]},
+        {type:'p', text:'k-means assumes clusters are roughly round and similarly sized, and it needs k decided upfront — it can perform poorly on clusters with irregular shapes or very different sizes, which is a good reason to visualize the results (Day 9 skills) rather than trust them blindly.'}
+      ],
+      [
+        {type:'h', text:'When k-means isn\'t the right fit'},
+        {type:'p', text:'Because k-means assumes round, evenly sized clusters, it struggles with oddly shaped groups — like one crescent-shaped cluster wrapped around another. Two alternatives handle this better:'},
+        {type:'ul', items:[
+          'Hierarchical clustering — builds a tree of nested clusters by repeatedly merging the closest pairs, letting you choose how many clusters to "cut" the tree into afterward, without deciding k upfront.',
+          'DBSCAN — groups points that are densely packed together and labels sparse, isolated points as noise/outliers, which naturally handles irregular shapes and does not require specifying k at all.'
+        ]},
+        {type:'p', text:'A practical habit: try k-means first for its speed and simplicity, but reach for DBSCAN or hierarchical clustering when a visualization shows the clusters are clearly not round blobs, or when some points genuinely look like noise rather than belonging to any group.'}
+      ]
+    ],
+    drill:[
+      {q:'k-means is an example of:', opts:['Supervised learning','Unsupervised learning','Regression','Classification'], a:1, ex:'k-means groups data without using any labels, making it unsupervised.'},
+      {q:'In k-means, "k" refers to:', opts:['The number of features','The number of clusters','The learning rate','The test set size'], a:1, ex:'"k" is chosen in advance as the number of clusters to form.'},
+      {q:'k-means assigns each point to the cluster with the nearest:', opts:['Median','Mode','Centroid','Outlier'], a:2, ex:'Points are assigned to whichever cluster centroid (mean position) is closest.'},
+      {q:'A practical use of k-means is:', opts:['Predicting house prices','Segmenting customers into groups','Classifying emails as spam','Fitting a straight line'], a:1, ex:'k-means is commonly used for customer segmentation based on similarity.'}
+    ]
+  },
+  { day:18, title:'Feature Engineering',
+    video:{channel:'Krish Naik', url:'https://www.youtube.com/@krishnaik06/search?query=feature%20engineering'},
+    pages:[
+      [
+        {type:'p', text:'It is often said that better features beat a fancier algorithm — and feature engineering, the craft of shaping raw data into inputs a model can actually learn from well, is where a lot of real-world modeling time goes.'},
+        {type:'h', text:'Scaling numeric features'},
+        {type:'p', text:'Features measured on very different scales — say, age (0–100) versus income (0–10,000,000) — can cause some algorithms to let the larger-range feature dominate, even if it is not actually more important. Scaling fixes this by putting every feature on a comparable range.'},
+        {type:'ul', items:[
+          'Normalization — rescales values into a fixed range, commonly 0 to 1.',
+          'Standardization — rescales values to have a mean of 0 and a standard deviation of 1.'
+        ]}
+      ],
+      [
+        {type:'h', text:'Encoding categorical variables'},
+        {type:'p', text:'Most algorithms expect numbers, not text categories like "red", "blue", "green". One-hot encoding creates a separate 0/1 column for each category; label encoding assigns each category an integer. One-hot is usually safer, since label encoding can accidentally imply an order (red < blue < green) that does not exist.'},
+        {type:'h', text:'Creating new features'},
+        {type:'p', text:'Sometimes the most useful feature does not exist in the raw data yet — it has to be derived. "Total price" from quantity × unit price, "day of week" from a timestamp, or "years since last purchase" from two dates are all examples of feature engineering that can meaningfully boost a model\'s performance.'},
+        {type:'p', text:'A handy rule: spend as much thought on what features to feed a model as on which algorithm to use. Good features often matter more than the choice between, say, logistic regression and a decision tree.'}
+      ],
+      [
+        {type:'h', text:'Features from dates and text'},
+        {type:'p', text:'A raw date is rarely useful to a model directly, but features extracted from it often are: day of the week, month, "is weekend", or "days since last purchase" can all carry real predictive signal that the raw timestamp hides. Similarly, raw text can be turned into simple features like word count, character count, or the presence of specific keywords before more advanced text techniques are needed.'},
+        {type:'h', text:'When you have too many features'},
+        {type:'p', text:'Sometimes feature engineering creates (or a dataset simply arrives with) hundreds of columns, which can slow training and even hurt performance — a problem sometimes called the "curse of dimensionality." Dimensionality reduction techniques like PCA (Principal Component Analysis) compress many correlated features into a smaller number of new ones that still capture most of the original information.'}
+      ]
+    ],
+    drill:[
+      {q:'Converting a "color" column (red, blue, green) into numeric columns a model can use is called:', opts:['Scaling','Encoding','Clustering','Regularization'], a:1, ex:'Encoding turns categorical values into a numeric representation, e.g. one-hot encoding.'},
+      {q:'Scaling features is typically done to:', opts:['Make all features share a comparable numeric range','Remove all missing values','Increase the number of rows','Rename the columns'], a:0, ex:'Scaling (e.g. to 0–1 or standardized units) keeps large-range features from dominating a model.'},
+      {q:'Creating a new "total price" feature from "quantity" × "unit price" is an example of:', opts:['Feature engineering','Model evaluation','Clustering','Regularization'], a:0, ex:'Deriving a new, more useful column from existing ones is feature engineering.'},
+      {q:'Good feature engineering mainly aims to:', opts:['Make the model harder to interpret','Give the model more informative inputs','Remove the need for data cleaning','Guarantee 100% accuracy'], a:1, ex:'Better-shaped features often improve model performance more than algorithm choice does.'}
+    ]
+  },
+  { day:19, title:'Introduction to Deep Learning',
+    video:{channel:'3Blue1Brown', url:'https://www.youtube.com/@3blue1brown/search?query=neural%20network'},
+    pages:[
+      [
+        {type:'p', text:'Deep learning is a branch of machine learning built on neural networks — layers of connected nodes ("neurons") that learn adjustable weights to capture complex patterns, inspired loosely by how brain cells connect.'},
+        {type:'h', text:'The structure of a neural network'},
+        {type:'ul', items:[
+          'Input layer — receives the raw features.',
+          'Hidden layers — intermediate layers where most of the learned pattern-detection happens.',
+          'Output layer — produces the final prediction.',
+          'Weights — adjustable numbers on each connection, tuned during training.',
+          'Activation function — a non-linear function applied at each neuron, which lets the network model curved, complex relationships rather than just straight lines.'
+        ]}
+      ],
+      [
+        {type:'h', text:'How training works, in plain terms'},
+        {type:'p', text:'During training, the network makes a prediction (the "forward pass"), compares it to the correct answer to measure error, and then adjusts its weights slightly to reduce that error (a process called backpropagation). Repeating this many times, over many examples, gradually tunes the network toward accurate predictions.'},
+        {type:'h', text:'When deep learning is the right tool — and when it is not'},
+        {type:'p', text:'Deep learning tends to shine with large datasets and complex, unstructured inputs like images, audio, or text, where it can automatically learn useful features that would be very hard to engineer by hand. For smaller, structured, tabular datasets — like most of what you have worked with in this plan — simpler models such as linear/logistic regression or decision trees are often just as accurate, much faster to train, and far easier to interpret.'}
+      ],
+      [
+        {type:'h', text:'Specialized network architectures'},
+        {type:'ul', items:[
+          'CNNs (Convolutional Neural Networks) — specialize in images, scanning small patches at a time to detect edges, shapes, and eventually whole objects.',
+          'RNNs (Recurrent Neural Networks) — process sequences step by step, remembering earlier context, historically used for text and time series.',
+          'Transformers — the architecture behind most modern language models, which process an entire sequence at once and learn which earlier words matter most to each new word, enabling today\'s most capable language and chat systems.'
+        ]},
+        {type:'h', text:'Where deep learning shows up in everyday life'},
+        {type:'p', text:'Voice assistants recognizing speech, phone cameras recognizing faces, translation apps, spam and content filters, and recommendation systems all commonly rely on some form of deep learning today — a very different toolbox from the regression and tree-based models covered earlier in this plan, but built on the same core ideas of features, training, and evaluation.'}
+      ]
+    ],
+    drill:[
+      {q:'A neural network is built from layers of connected:', opts:['Clusters','Nodes (neurons)','Data frames','Decision trees'], a:1, ex:'Neural networks consist of layers of neurons connected by weighted links.'},
+      {q:'Deep learning tends to perform especially well with:', opts:['Very small, simple datasets','Large datasets and complex inputs like images or text','Spreadsheets with 10 rows','Data with no patterns at all'], a:1, ex:'Deep networks need substantial data to learn complex patterns reliably.'},
+      {q:'The adjustable numbers a neural network learns during training are called:', opts:['Labels','Weights','Clusters','Features'], a:1, ex:'Weights are tuned during training to minimize prediction error.'},
+      {q:'A function applied at each neuron to introduce non-linearity is called an:', opts:['Index function','Activation function','Aggregation query','Encoding scheme'], a:1, ex:'Activation functions (like ReLU or sigmoid) let networks model non-linear relationships.'}
+    ]
+  },
+  { day:20, title:'Capstone Review',
+    video:{channel:'Krish Naik', url:'https://www.youtube.com/@krishnaik06/search?query=data%20science%20roadmap'},
+    pages:[
+      [
+        {type:'p', text:'Over the past 19 days you built a complete foundation, one small piece at a time. It is worth pausing to see how it all connects before the final drill.'},
+        {type:'h', text:'The data arc (Days 1–10)'},
+        {type:'p', text:'You started with what data science actually is and its five-step workflow. Statistics and probability (Days 2–4) gave you the language to describe a dataset\'s center, spread, and uncertainty. Python, NumPy and pandas (Days 5–8) gave you the tools to actually load, inspect and clean real data. Visualization and EDA (Days 9–10) turned that data into pictures and early hypotheses — the bridge into modeling.'}
+      ],
+      [
+        {type:'h', text:'The modeling arc (Days 11–19)'},
+        {type:'p', text:'Machine learning basics (Day 11) introduced the core vocabulary — features, labels, supervised vs unsupervised. Linear and logistic regression (Days 12–13) were your first two algorithms, for continuous and categorical targets respectively. Decision trees (Day 14) added a more flexible, interpretable alternative. Evaluation metrics (Day 15) and overfitting/regularization (Day 16) taught you how to judge a model honestly and keep it generalizing well. Clustering (Day 17) opened the unsupervised side of the field, feature engineering (Day 18) showed how much better inputs can lift any model, and deep learning (Day 19) gave you a first look past these classical methods toward neural networks.'},
+        {type:'p', text:'Today\'s mock drill deliberately mixes questions from across every one of those days — a genuine test of whether the ideas connected, not just whether each day\'s quiz was memorized in isolation.'}
+      ],
+      [
+        {type:'h', text:'Where to go next'},
+        {type:'ul', items:[
+          'Work with real, messy data — sites like Kaggle offer free datasets and beginner-friendly competitions to practice the full workflow end to end.',
+          'Learn SQL — most real-world data lives in databases, and querying it directly is a daily skill for almost every data role.',
+          'Learn basic git/version control — essential for tracking changes to code and collaborating with others on real projects.',
+          'Try deploying a small model — wrapping a trained model in a simple web app or API teaches you the "last mile" that turns an analysis into a usable tool.',
+          'Pick a specialization once the basics feel solid — natural language processing, computer vision, and time-series forecasting are all natural next steps that build directly on what you covered here.'
+        ]},
+        {type:'p', text:'Twenty days is a genuine foundation, not a finish line. The concepts in this plan — distributions, train/test splits, overfitting, precision and recall — will keep reappearing in increasingly advanced forms no matter which direction you take next. Well done for working through all of it.'}
+      ]
+    ],
+    drill:[
+      {q:'Which statistic is most robust to outliers?', opts:['Mean','Median','Range','Sum'], a:1, ex:'The median is unaffected by how extreme an outlier is, unlike the mean.'},
+      {q:'Which pandas structure represents a full labeled table?', opts:['Series','Array','DataFrame','Dictionary'], a:2, ex:'A DataFrame is the core two-dimensional, labeled table structure in pandas.'},
+      {q:'Predicting a numeric price is a:', opts:['Classification task','Regression task','Clustering task','Encoding task'], a:1, ex:'Continuous numeric outputs are predicted via regression.'},
+      {q:'A model with high training accuracy but low test accuracy is a sign of:', opts:['Underfitting','Overfitting','Good generalization','Clustering'], a:1, ex:'This gap is the classic symptom of overfitting.'},
+      {q:'k-means is best described as:', opts:['A supervised classifier','An unsupervised clustering algorithm','A visualization library','A data cleaning step'], a:1, ex:'k-means groups unlabeled data into clusters without predefined labels.'},
+      {q:'Precision measures:', opts:['Of predicted positives, how many were correct','Of actual positives, how many were found','The overall dataset size','The number of clusters'], a:0, ex:'Precision focuses on the correctness of positive predictions specifically.'}
+    ]
+  }
+];
+
+/* ============================= HELPERS ============================= */
+function findTopic(subjectId, topicId){
+  const s = SUBJECTS.find(s=>s.id===subjectId);
+  if(!s) return null;
+  const t = s.topics.find(t=>t.id===topicId);
+  return t ? {subject:s, topic:t} : null;
+}
+function buildMockQuestions(mock){
+  let qs = [];
+  mock.sections.forEach(sec=>{
+    const found = findTopic(sec.subject, sec.topic);
+    if(found){
+      found.topic.questions.slice(0, sec.count).forEach(q=>{
+        qs.push(Object.assign({}, q, {sectionLabel: found.subject.name}));
+      });
+    }
+  });
+  return qs;
+}
+function fmtTime(sec){
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec/60), s = sec%60;
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+function loadHistory(){
+  try{ return JSON.parse(localStorage.getItem('prepzone_history')||'[]'); }catch(e){ return []; }
+}
+function saveAttempt(entry){
+  const h = loadHistory();
+  h.push(entry);
+  localStorage.setItem('prepzone_history', JSON.stringify(h.slice(-30)));
+}
+function loadChallengeProgress(){
+  try{ return JSON.parse(localStorage.getItem('ds_challenge_progress')||'{}'); }catch(e){ return {}; }
+}
+function markDayComplete(day, accuracy){
+  const p = loadChallengeProgress();
+  const prevBest = p[day] ? p[day].accuracy : -1;
+  p[day] = {completed:true, accuracy: Math.max(prevBest, accuracy), date:new Date().toISOString()};
+  localStorage.setItem('ds_challenge_progress', JSON.stringify(p));
+}
+function escapeHtml(str){
+  const d = document.createElement('div'); d.textContent = str; return d.innerHTML;
+}
+
+/* ============================= STATE ============================= */
+let STATE = { view:'home' };
+let timerInterval = null;
+let menuOpen = false;
+
+let currentUser = (function(){
+  try{ return localStorage.getItem('inkwell_user_name') || null; }catch(e){ return null; }
+})();
+function handleLogin(){
+  const input = document.getElementById('loginNameInput');
+  const name = (input && input.value || '').trim();
+  if(!name){
+    if(input){ input.classList.add('shake'); input.focus(); setTimeout(function(){ input.classList.remove('shake'); }, 400); }
+    return;
+  }
+  currentUser = name.slice(0,40);
+  try{ localStorage.setItem('inkwell_user_name', currentUser); }catch(e){}
+  render();
+}
+function switchUser(){
+  currentUser = null;
+  menuOpen = false;
+  try{ localStorage.removeItem('inkwell_user_name'); }catch(e){}
+  STATE = {view:'home'};
+  render();
+}
+
+let themeMode = (function(){
+  let saved = 'auto';
+  try{ saved = localStorage.getItem('inkwell_theme') || 'auto'; }catch(e){}
+  if(saved !== 'auto'){ document.documentElement.setAttribute('data-theme', saved); }
+  else{ document.documentElement.removeAttribute('data-theme'); }
+  return saved;
+})();
+function setTheme(mode){
+  themeMode = mode;
+  try{ localStorage.setItem('inkwell_theme', mode); }catch(e){}
+  if(mode==='auto'){ document.documentElement.removeAttribute('data-theme'); }
+  else{ document.documentElement.setAttribute('data-theme', mode); }
+  render(true);
+}
+function cycleTheme(){
+  const order = ['auto','light','dark'];
+  const next = order[(order.indexOf(themeMode)+1) % order.length];
+  setTheme(next);
+}
+
+function doRefresh(){
+  const btn = document.getElementById('refreshBtn');
+  if(btn){ btn.classList.add('spin'); btn.disabled = true; }
+  setTimeout(function(){ window.location.reload(); }, 320);
+}
+
+let chatOpen = false;
+let chatDraft = '';
+let chatMessages = [
+  {role:'bot', text:"Hi! I'm the We Learn It assistant. Ask me about any subject, a mock test, a day in the 20-Day Data Science Plan, or a concept like \"what is overfitting\" or \"explain k-means\"."}
+];
+let chatIndex = null;
+
+function clearTimer(){ if(timerInterval){ clearInterval(timerInterval); timerInterval=null; } }
+function toggleMenu(){ menuOpen = !menuOpen; render(true); }
+function toggleChat(){
+  chatOpen = !chatOpen;
+  render(true);
+  if(chatOpen){
+    setTimeout(()=>{ const el=document.getElementById('chatInput'); if(el) el.focus(); }, 0);
+    scrollChatToBottom();
+  }
+}
+function updateChatDraft(v){ chatDraft = v; }
+function handleChatKey(e){ if(e.key==='Enter'){ e.preventDefault(); sendChat(); } }
+function scrollChatToBottom(){
+  const el = document.getElementById('chatMessages');
+  if(el) el.scrollTop = el.scrollHeight;
+}
+
+function buildChatIndex(){
+  if(chatIndex) return chatIndex;
+  const entries = [];
+  DS_CHALLENGE.forEach(d=>{
+    d.pages.forEach(page=>{
+      page.forEach(block=>{
+        if(block.type==='p'){
+          entries.push({source:'day', day:d.day, title:d.title, text:block.text});
+        } else if(block.type==='ul'){
+          entries.push({source:'day', day:d.day, title:d.title, text:block.items.join(' ')});
+        }
+      });
+    });
+  });
+  SUBJECTS.forEach(s=>{
+    s.topics.forEach(t=>{
+      if(t.notes){
+        t.notes.forEach(block=>{
+          if(block.type==='p'){
+            entries.push({source:'topic', subject:s.name, title:t.name, text:block.text});
+          } else if(block.type==='ul'){
+            entries.push({source:'topic', subject:s.name, title:t.name, text:block.items.join(' ')});
+          }
+        });
+      }
+    });
+  });
+  chatIndex = entries;
+  return entries;
+}
+
+const CHAT_STOPWORDS = new Set(['what','does','mean','about','tell','explain','which','where','when','how','the','and','with','from','this','that','your','you','are','for','can','a','an','is','in','of','to','me','on','do','i','my','its',"it's",'please','say']);
+
+function answerBotQuery(raw){
+  const q = raw.toLowerCase().trim();
+
+  if(/^(hi|hello|hey|yo)\b/.test(q)){
+    return "Hello! Ask me about a subject, a mock test, the 20-Day Data Science Plan, or any concept you're studying.";
+  }
+  if(/thank/.test(q)){
+    return "You're welcome — happy studying!";
+  }
+  if(/who are you|what are you/.test(q)){
+    return "I'm a built-in assistant for We Learn It. I can point you to subjects, mock tests, the 20-Day Data Science Plan, or explain a concept covered in the lessons.";
+  }
+
+  const dayMatch = q.match(/day\s*(\d{1,2})/);
+  if(dayMatch){
+    const n = parseInt(dayMatch[1], 10);
+    const d = DS_CHALLENGE.find(d=>d.day===n);
+    if(d){
+      const intro = d.pages[0].find(b=>b.type==='p');
+      return `Day ${d.day}: ${d.title}. ${intro ? intro.text : ''} It has ${d.pages.length} lesson pages and a ${d.drill.length}-question mock drill — open it from the 20-Day Plan in the menu.`;
+    }
+    return `I don't have a Day ${n} — the plan runs from Day 1 to Day ${DS_CHALLENGE.length}.`;
+  }
+
+  if(/20[\s-]?day|challenge|data science plan/.test(q)){
+    const progress = loadChallengeProgress();
+    const done = DS_CHALLENGE.filter(d=>progress[d.day] && progress[d.day].completed).length;
+    return `The 20-Day Data Science Plan has one short lesson (2–3 pages) and a mock drill per day, covering statistics, Python/pandas, visualization, and core machine learning. You've completed ${done} of ${DS_CHALLENGE.length} days so far. Open it from the menu under "20-Day Plan".`;
+  }
+
+  if(/mock test/.test(q)){
+    const list = MOCK_TESTS.map(m=>`"${m.name}" (${m.durationMin} min, ${buildMockQuestions(m).length} questions)`).join(', ');
+    return `There are ${MOCK_TESTS.length} mock tests: ${list}. They're timed and auto-submit when the clock runs out — open them from the menu under "Full-Length Mock Tests".`;
+  }
+
+  const SUBJECT_ALIASES = [
+    {id:'ds', aliases:['data science','data-science']},
+    {id:'cs', aliases:['computer science','computer-science']},
+    {id:'gk', aliases:['general knowledge','gk','world affairs']},
+    {id:'math', aliases:['math','maths','mathematics','algebra','geometry']},
+    {id:'science', aliases:['science','physics','biology']},
+    {id:'english', aliases:['english','grammar','vocabulary','vocab']}
+  ];
+  for(const entry of SUBJECT_ALIASES){
+    if(entry.aliases.some(a=>q.includes(a))){
+      const s = SUBJECTS.find(s=>s.id===entry.id);
+      if(s){
+        const topics = s.topics.map(t=>`${t.name} (${t.questions.length} questions${t.notes?', with notes':''})`).join(', ');
+        return `${s.name} has these topics: ${topics}. Open "Subjects" from the menu, then ${s.name}, to start a quiz.`;
+      }
+    }
+  }
+
+  if(/flag/.test(q)){
+    return 'During a quiz, use the "Flag for review" button to mark a question — flagged questions get a gold dot in the question palette, and you can filter by "Flagged" on the results screen.';
+  }
+  if(/timer|time limit/.test(q)){
+    return "Mock tests run on a continuous countdown timer shown at the top of the quiz, and auto-submit at zero. Practice quizzes and mock drills in the 20-Day Plan are untimed.";
+  }
+  if(/progress|track|streak/.test(q)){
+    return "Your dashboard shows total questions solved, overall accuracy, and a bar chart of your last few attempts. The 20-Day Plan page has its own progress bar showing how many of the 20 days you've completed.";
+  }
+  if(/notes?\b/.test(q) && !/day\s*\d/.test(q)){
+    return 'Topics with written notes show a "Read notes" button on the topic card — Data Science topics and all 20-Day Plan days include notes you can read before taking the quiz or drill.';
+  }
+
+  const CONCEPT_DAYS = [
+    {kw:/overfit|underfit|regulariz|bias.variance|learning curve/, day:16},
+    {kw:/k.?means|clustering|centroid|dbscan|hierarchical cluster/, day:17},
+    {kw:/precision|recall|confusion matrix|f1 score|roc|auc|cross.validation/, day:15},
+    {kw:/linear regression|multicollinearity|r.squared|r2\b/, day:12},
+    {kw:/logistic regression|sigmoid|odds|log.odds/, day:13},
+    {kw:/decision tree|random forest|gradient boost|ensemble/, day:14},
+    {kw:/neural network|deep learning|cnn|rnn|transformer|activation function|backpropagation/, day:19},
+    {kw:/feature engineering|one.hot|scaling|normali[sz]ation|standardi[sz]ation|pca|dimensionality/, day:18},
+    {kw:/normal distribution|bell curve|z.score|skew|binomial|poisson/, day:4},
+    {kw:/\bmean\b|\bmedian\b|\bmode\b|standard deviation|variance|\biqr\b/, day:2},
+    {kw:/bayes|conditional probability|base rate|independent event/, day:3},
+    {kw:/supervised|unsupervised|regression vs classification|reinforcement learning/, day:11},
+    {kw:/pandas|dataframe|groupby|merge|pivot table/, day:7},
+    {kw:/numpy|vectoriz|broadcast/, day:6},
+    {kw:/data clean|missing value|duplicate|outlier|winsoriz/, day:8},
+    {kw:/\beda\b|exploratory data/, day:10},
+    {kw:/visuali[sz]ation|chart|histogram|boxplot|heatmap/, day:9}
+  ];
+  for(const c of CONCEPT_DAYS){
+    if(c.kw.test(q)){
+      const d = DS_CHALLENGE.find(d=>d.day===c.day);
+      if(d){
+        let hit = null;
+        for(const page of d.pages){
+          for(const block of page){
+            if(block.type!=='p' && block.type!=='ul') continue;
+            const text = block.type==='ul' ? block.items.join(' ') : block.text;
+            if(text && text.length>40 && c.kw.test(text.toLowerCase())){ hit = text; break; }
+          }
+          if(hit) break;
+        }
+        if(!hit){ const p = d.pages[0].find(b=>b.type==='p'); hit = p ? p.text : d.title; }
+        let snippet = hit;
+        if(snippet.length > 340) snippet = snippet.slice(0,340).replace(/\s+\S*$/,'') + '…';
+        return `From Day ${d.day} ("${d.title}") of the 20-Day Plan: ${snippet}`;
+      }
+    }
+  }
+
+  const words = q.replace(/[^a-z0-9\s-]/g,' ').split(/\s+/)
+    .filter(w=>w.replace(/-/g,'').length>3 && !CHAT_STOPWORDS.has(w));
+  if(words.length){
+    const index = buildChatIndex();
+    let best = null, bestScore = 0;
+    index.forEach(entry=>{
+      const lower = entry.text.toLowerCase();
+      let score = 0;
+      words.forEach(w=>{
+        if(lower.includes(w)){
+          const occurrences = lower.split(w).length - 1;
+          score += occurrences * w.length;
+        }
+      });
+      if(score > bestScore){ bestScore = score; best = entry; }
+    });
+    if(best && bestScore>0){
+      let snippet = best.text;
+      if(snippet.length > 320) snippet = snippet.slice(0,320).replace(/\s+\S*$/,'') + '…';
+      const where = best.source==='day' ? `Day ${best.day} ("${best.title}") of the 20-Day Plan` : `${best.subject} → ${best.title}`;
+      return `From ${where}: ${snippet}`;
+    }
+  }
+
+  return "I'm not sure about that one. Try asking about a subject (Math, Science, English, General Knowledge, Computer Science, Data Science), a mock test, a specific day like \"Day 12\", or a concept such as \"what is overfitting\".";
+}
+
+function sendChat(){
+  const text = chatDraft.trim();
+  if(!text) return;
+  chatMessages.push({role:'user', text});
+  chatMessages.push({role:'bot', text: answerBotQuery(text)});
+  chatDraft = '';
+  render(true);
+  scrollChatToBottom();
+  const el = document.getElementById('chatInput');
+  if(el) el.focus();
+}
+
+function goHome(){ clearTimer(); menuOpen=false; STATE = {view:'home'}; render(); }
+function goPractice(){ clearTimer(); menuOpen=false; STATE = {view:'practice'}; render(); }
+function goMocks(){ clearTimer(); menuOpen=false; STATE = {view:'mocks'}; render(); }
+function openSubject(subjectId){ clearTimer(); STATE = {view:'topics', subjectId}; render(); }
+function openNotes(subjectId, topicId){ clearTimer(); STATE = {view:'notes', subjectId, topicId}; render(); }
+
+function goChallenge(){ clearTimer(); menuOpen=false; STATE = {view:'challenge'}; render(); }
+function goPerformance(){ clearTimer(); menuOpen=false; STATE = {view:'performance'}; render(); }
+function openChallengeDay(day){ clearTimer(); STATE = {view:'challengeDay', day, notePage:0}; render(); }
+function setNotePage(p){ STATE.notePage = p; render(); window.scrollTo && window.scrollTo(0,0); }
+
+function startDrill(day){
+  clearTimer();
+  const d = DS_CHALLENGE.find(d=>d.day===day);
+  if(!d) return;
+  STATE = {
+    view:'quiz',
+    mode:'drill',
+    drillDay: day,
+    title: 'Day ' + day + ': ' + d.title + ' — Mock Drill',
+    questions: d.drill.map(q=>Object.assign({}, q)),
+    answers:{}, flagged:{}, cur:0,
+    startedAt: Date.now(),
+    timeLimitSec: null
+  };
+  render();
+}
+
+function startQuiz(subjectId, topicId){
+  clearTimer();
+  const found = findTopic(subjectId, topicId);
+  if(!found) return;
+  STATE = {
+    view:'quiz',
+    mode:'practice',
+    title: found.subject.name + ' · ' + found.topic.name,
+    questions: found.topic.questions.map(q=>Object.assign({}, q)),
+    answers: {}, flagged:{}, cur:0,
+    startedAt: Date.now(),
+    timeLimitSec: null,
+    elapsed: 0
+  };
+  render();
+}
+
+function startMock(mockId){
+  clearTimer();
+  const mock = MOCK_TESTS.find(m=>m.id===mockId);
+  if(!mock) return;
+  const qs = buildMockQuestions(mock);
+  STATE = {
+    view:'quiz',
+    mode:'mock',
+    title: mock.name,
+    questions: qs,
+    answers:{}, flagged:{}, cur:0,
+    startedAt: Date.now(),
+    timeLimitSec: mock.durationMin*60,
+    remaining: mock.durationMin*60
+  };
+  render();
+  if(STATE.view==='quiz' && STATE.mode==='mock'){
+    timerInterval = setInterval(()=>{
+      STATE.remaining -= 1;
+      if(STATE.remaining <= 0){
+        STATE.remaining = 0;
+        clearTimer();
+        submitQuiz();
+        return;
+      }
+      updateTimerDisplay();
+    }, 1000);
+  }
+}
+
+function updateTimerDisplay(){
+  const el = document.getElementById('timerDisplay');
+  if(!el) return;
+  el.textContent = fmtTime(STATE.remaining);
+  if(STATE.remaining <= 60) el.classList.add('warn'); else el.classList.remove('warn');
+}
+
+function selectOption(qIdx, optIdx){
+  STATE.answers[qIdx] = optIdx;
+  render();
+}
+function toggleFlag(qIdx){
+  STATE.flagged[qIdx] = !STATE.flagged[qIdx];
+  render();
+}
+function gotoQuestion(i){
+  STATE.cur = i; render();
+}
+function nextQuestion(){ if(STATE.cur < STATE.questions.length-1){ STATE.cur++; render(); } }
+function prevQuestion(){ if(STATE.cur > 0){ STATE.cur--; render(); } }
+
+function submitQuiz(){
+  clearTimer();
+  const qs = STATE.questions;
+  let correct=0, wrong=0, skipped=0;
+  qs.forEach((q,i)=>{
+    const ans = STATE.answers[i];
+    if(ans===undefined) skipped++;
+    else if(ans===q.a) correct++;
+    else wrong++;
+  });
+  const total = qs.length;
+  const timeTakenSec = STATE.timeLimitSec ? (STATE.timeLimitSec - (STATE.remaining||0)) : Math.round((Date.now()-STATE.startedAt)/1000);
+  const accuracy = total ? Math.round((correct/total)*100) : 0;
+  saveAttempt({
+    date: new Date().toISOString(),
+    title: STATE.title,
+    mode: STATE.mode,
+    correct, wrong, skipped, total, accuracy, timeTakenSec
+  });
+  if(STATE.mode==='drill' && STATE.drillDay){
+    markDayComplete(STATE.drillDay, accuracy);
+  }
+  STATE = Object.assign(STATE, {view:'results', correct, wrong, skipped, total, accuracy, timeTakenSec, reviewFilter:'all'});
+  render();
+}
+
+function setReviewFilter(f){ STATE.reviewFilter = f; render(); }
+
+/* ============================= RENDER ============================= */
+function render(preserveScroll){
+  const app = document.getElementById('app');
+  const scrollY = window.scrollY;
+  if(!currentUser){
+    app.innerHTML = renderLoginGate();
+    const input = document.getElementById('loginNameInput');
+    if(input){ input.focus(); }
+    return;
+  }
+  app.innerHTML = renderTopbar() + renderView() + renderChatWidget();
+  if(preserveScroll){ window.scrollTo(0, scrollY); }
+  else{ window.scrollTo({top:0, behavior:'instant' in window ? undefined : undefined}); }
+  if(STATE.view==='quiz' && STATE.mode==='mock'){ updateTimerDisplay(); }
+  if(chatOpen){ scrollChatToBottom(); }
+}
+
+function renderLoginGate(){
+  return `
+  <div class="login-gate">
+    <div class="login-card">
+      <div class="login-mark"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><circle cx="8.3" cy="6.3" r="3"/><circle cx="12" cy="4.6" r="3.6"/><circle cx="15.7" cy="6.3" r="3"/><rect x="11.4" y="7.4" width="1.2" height="8.2" rx="0.6"/><rect x="9.3" y="9" width="0.9" height="6" rx="0.45" transform="rotate(-10 9.75 12)"/><rect x="13.8" y="9" width="0.9" height="6" rx="0.45" transform="rotate(10 14.25 12)"/><rect x="3" y="18.7" width="18" height="1" rx="0.5"/><circle cx="7.7" cy="15.3" r="1.2"/><path d="M7.7 16.5c-1.8 0-3.2 1.1-3.2 2.1v0.4h6.4v-0.4c0-1-1.4-2.1-3.2-2.1z"/><circle cx="15.8" cy="15.9" r="1.0"/><path d="M15.8 16.9c-1.5 0-2.6 0.9-2.6 1.8v0.3h5.2v-0.3c0-0.9-1.1-1.8-2.6-1.8z"/></svg></div>
+      <h1>Welcome to We Learn It</h1>
+      <p>Enter your name to continue — no password needed.</p>
+      <input id="loginNameInput" type="text" placeholder="Your name" maxlength="40" autocomplete="name" onkeydown="if(event.key==='Enter')handleLogin()">
+      <button class="btn btn-primary login-submit" onclick="handleLogin()">Continue</button>
+    </div>
+  </div>`;
+}
+
+function renderChatWidget(){
+  const msgsHtml = chatMessages.map(m=>`
+    <div class="chat-msg chat-msg-${m.role}">${escapeHtml(m.text)}</div>
+  `).join('');
+  return `
+  <div class="chat-fab-wrap">
+    ${chatOpen ? `
+      <div class="chat-panel">
+        <div class="chat-head">
+          <span>Ask We Learn It</span>
+          <button class="chat-close" onclick="toggleChat()" aria-label="Close chat">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">${msgsHtml}</div>
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="Ask about a subject, day, or concept…"
+            value="${escapeHtml(chatDraft)}"
+            oninput="updateChatDraft(this.value)" onkeydown="handleChatKey(event)" />
+          <button class="chat-send" onclick="sendChat()" aria-label="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>` : ''}
+    <button class="chat-fab" onclick="toggleChat()" aria-label="${chatOpen?'Close assistant':'Open assistant'}">
+      ${chatOpen
+        ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+        : '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><circle cx="8.3" cy="6.3" r="3"/><circle cx="12" cy="4.6" r="3.6"/><circle cx="15.7" cy="6.3" r="3"/><rect x="11.4" y="7.4" width="1.2" height="8.2" rx="0.6"/><rect x="9.3" y="9" width="0.9" height="6" rx="0.45" transform="rotate(-10 9.75 12)"/><rect x="13.8" y="9" width="0.9" height="6" rx="0.45" transform="rotate(10 14.25 12)"/><rect x="3" y="18.7" width="18" height="1" rx="0.5"/><circle cx="7.7" cy="15.3" r="1.2"/><path d="M7.7 16.5c-1.8 0-3.2 1.1-3.2 2.1v0.4h6.4v-0.4c0-1-1.4-2.1-3.2-2.1z"/><circle cx="15.8" cy="15.9" r="1.0"/><path d="M15.8 16.9c-1.5 0-2.6 0.9-2.6 1.8v0.3h5.2v-0.3c0-0.9-1.1-1.8-2.6-1.8z"/></svg>'}
+    </button>
+  </div>`;
+}
+
+function renderTopbar(){
+  const v = STATE.view;
+  return `
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="menu-wrap">
+        <button class="menu-btn ${menuOpen?'open':''}" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="${menuOpen?'true':'false'}">
+          <span></span><span></span><span></span>
+        </button>
+        ${menuOpen ? `
+          <div class="menu-overlay" onclick="toggleMenu()"></div>
+          <nav class="menu-dropdown">
+            <button class="menu-item ${v==='home'?'active':''}" onclick="goHome()">Dashboard</button>
+            <button class="menu-item ${v==='practice'||v==='topics'||v==='notes'?'active':''}" onclick="goPractice()">Subjects</button>
+            <button class="menu-item ${v==='mocks'?'active':''}" onclick="goMocks()">Full-Length Mock Tests</button>
+            <button class="menu-item ${v==='challenge'||v==='challengeDay'?'active':''}" onclick="goChallenge()">20-Day Plan</button>
+            <button class="menu-item ${v==='performance'?'active':''}" onclick="goPerformance()">Performance &amp; Completion</button>
+          </nav>` : ''}
+      </div>
+      <button class="brand" onclick="goHome()">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><circle cx="8.3" cy="6.3" r="3"/><circle cx="12" cy="4.6" r="3.6"/><circle cx="15.7" cy="6.3" r="3"/><rect x="11.4" y="7.4" width="1.2" height="8.2" rx="0.6"/><rect x="9.3" y="9" width="0.9" height="6" rx="0.45" transform="rotate(-10 9.75 12)"/><rect x="13.8" y="9" width="0.9" height="6" rx="0.45" transform="rotate(10 14.25 12)"/><rect x="3" y="18.7" width="18" height="1" rx="0.5"/><circle cx="7.7" cy="15.3" r="1.2"/><path d="M7.7 16.5c-1.8 0-3.2 1.1-3.2 2.1v0.4h6.4v-0.4c0-1-1.4-2.1-3.2-2.1z"/><circle cx="15.8" cy="15.9" r="1.0"/><path d="M15.8 16.9c-1.5 0-2.6 0.9-2.6 1.8v0.3h5.2v-0.3c0-0.9-1.1-1.8-2.6-1.8z"/></svg></span>
+        <span class="brand-name">We Learn It</span>
+      </button>
+    </div>
+    <div class="topbar-right">
+      ${currentUser ? `<span class="user-greeting">Hi, ${escapeHtml(currentUser)} · <button onclick="switchUser()">switch</button></span>` : ''}
+      <button class="refresh-btn" id="refreshBtn" onclick="doRefresh()" title="Refresh" aria-label="Refresh page">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+      <button class="theme-switch" onclick="cycleTheme()" title="Switch theme (Auto / Light / Dark)">
+        ${themeMode==='auto'
+          ? '<svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20V2z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+          : themeMode==='light'
+          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.5 1.5M18.3 18.3l1.5 1.5M2 12h2.2M19.8 12H22M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg>'
+          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'}
+        <span>${themeMode==='auto'?'Auto':themeMode==='light'?'Light':'Dark'}</span>
+      </button>
+    </div>
+  </div>`;
+}
+
+function renderView(){
+  switch(STATE.view){
+    case 'home': return renderHome();
+    case 'practice': return renderPractice();
+    case 'topics': return renderTopics();
+    case 'notes': return renderNotes();
+    case 'mocks': return renderMocks();
+    case 'challenge': return renderChallenge();
+    case 'challengeDay': return renderChallengeDay();
+    case 'quiz': return renderQuiz();
+    case 'results': return renderResults();
+    case 'performance': return renderPerformance();
+    default: return renderHome();
+  }
+}
+
+function renderHome(){
+  const hist = loadHistory();
+  const totalQ = hist.reduce((s,h)=>s+h.total,0);
+  const totalCorrect = hist.reduce((s,h)=>s+h.correct,0);
+  const overallAcc = totalQ ? Math.round((totalCorrect/totalQ)*100) : 0;
+  const attempts = hist.length;
+  const last = hist[hist.length-1];
+
+  const recent = hist.slice(-7);
+  const maxH = 100;
+  const chartHtml = recent.length ? `
+    <div class="hist-chart">
+      ${recent.map(h=>`
+        <div class="hist-bar-col">
+          <div class="hist-bar" style="height:${Math.max(6,(h.accuracy/100)*maxH)}px; background:${h.accuracy>=70?'var(--good)':h.accuracy>=40?'var(--slate)':'var(--bad)'}" title="${h.accuracy}% — ${escapeHtml(h.title)}"></div>
+          <div class="hist-lbl">${h.accuracy}%</div>
+        </div>`).join('')}
+    </div>` : `<div class="empty-state">No attempts yet — take a practice quiz or mock test to start tracking progress.</div>`;
+
+  return `
+  <div class="shell">
+    <section class="hero">
+      <div>
+        <h1>Study with purpose, test with confidence.</h1>
+        <p class="lede">Practice at your pace, or take a timed mock test.</p>
+        ${last ? `
+        <div class="resume-card">
+          <div>
+            <div class="label">Last attempt</div>
+            <div class="name">${escapeHtml(last.title)} — ${last.accuracy}% accuracy</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="goPractice()">Practice again</button>
+        </div>` : ''}
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="goMocks()">Start a mock test</button>
+          <button class="btn btn-outline" onclick="goPractice()">Browse subjects</button>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-head">Recent accuracy</h2>
+    <div class="section-sub">Your last ${recent.length || 0} attempts, most recent on the right.</div>
+    ${chartHtml}
+
+    <div class="plan-banner">
+      <div>
+        <div class="label">20-Day Data Science Plan</div>
+        <div class="name">${(()=>{const p=loadChallengeProgress(); const c=DS_CHALLENGE.filter(d=>p[d.day]&&p[d.day].completed).length; return c ? c+' of '+DS_CHALLENGE.length+' days done — keep going' : 'One lesson + one mock drill a day, for 20 days';})()}</div>
+      </div>
+      <button class="btn btn-dark btn-sm" onclick="goChallenge()">Open plan <svg class="btn-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+
+    <h2 class="section-head">Subjects</h2>
+    <div class="section-sub">Each subject has focused topic quizzes with instant feedback.</div>
+    <div class="subject-grid">
+      ${SUBJECTS.map(s=>`
+        <button class="subject-card" onclick="openSubject('${s.id}')">
+          <span class="icon">${s.icon}</span>
+          <h3>${s.name}</h3>
+          <div class="meta">${s.topics.length} topics</div>
+        </button>`).join('')}
+    </div>
+
+    <h2 class="section-head">Full-length mock tests</h2>
+    <div class="section-sub">Timed, exam-style sets across multiple subjects — a true test of readiness.</div>
+    <div class="mock-list">
+      ${MOCK_TESTS.map(m=>`
+        <div class="mock-row">
+          <div>
+            <h3>${m.name}</h3>
+            <div class="meta"><span>${m.durationMin} min</span><span>${buildMockQuestions(m).length} questions</span><span>${m.sections.length} sections</span></div>
+          </div>
+          <button class="btn btn-dark" onclick="startMock('${m.id}')">Start test <svg class="btn-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>`).join('')}
+    </div>
+    <footer class="foot">We Learn It — a focused space to practice and test what you know.</footer>
+  </div>`;
+}
+
+function renderPerformance(){
+  const hist = loadHistory();
+  const totalQ = hist.reduce((s,h)=>s+h.total,0);
+  const totalCorrect = hist.reduce((s,h)=>s+h.correct,0);
+  const overallAcc = totalQ ? Math.round((totalCorrect/totalQ)*100) : 0;
+  const attempts = hist.length;
+
+  const practiceCount = hist.filter(h=>h.mode==='practice').length;
+  const mockCount = hist.filter(h=>h.mode==='mock').length;
+  const drillCount = hist.filter(h=>h.mode==='drill').length;
+
+  const prog = loadChallengeProgress();
+  const daysDone = DS_CHALLENGE.filter(d=>prog[d.day]&&prog[d.day].completed).length;
+  const planPct = Math.round((daysDone/DS_CHALLENGE.length)*100);
+
+  const rows = hist.slice().reverse();
+
+  return `
+  <div class="shell">
+    <button class="btn btn-outline btn-sm" style="margin-bottom:18px;" onclick="goHome()">← Back to dashboard</button>
+    <h2 class="section-head" style="margin-top:0;">Performance &amp; Completion</h2>
+    <div class="section-sub">Everything you've solved, how accurate you've been, and how far along the 20-day plan you are.</div>
+
+    <div class="stat-panel" style="margin:22px 0 32px; grid-template-columns:repeat(4,1fr);">
+      <div><div class="num">${totalQ}</div><div class="lbl">Questions solved</div></div>
+      <div><div class="num">${overallAcc}%</div><div class="lbl">Overall accuracy</div></div>
+      <div><div class="num">${attempts}</div><div class="lbl">Quizzes completed</div></div>
+      <div><div class="num">${SUBJECTS.length}</div><div class="lbl">Subjects available</div></div>
+    </div>
+
+    <h2 class="section-head">Activity breakdown</h2>
+    <div class="section-sub">What those attempts were made up of.</div>
+    <div class="subject-grid" style="margin-bottom:32px;">
+      <div class="subject-card" style="cursor:default;"><span class="icon">📘</span><h3>${practiceCount}</h3><div class="meta">Topic practice quizzes</div></div>
+      <div class="subject-card" style="cursor:default;"><span class="icon">🧪</span><h3>${mockCount}</h3><div class="meta">Full-length mock tests</div></div>
+      <div class="subject-card" style="cursor:default;"><span class="icon">📅</span><h3>${drillCount}</h3><div class="meta">20-day plan drills</div></div>
+    </div>
+
+    <h2 class="section-head">20-Day Data Science Plan</h2>
+    <div class="section-sub">${daysDone} of ${DS_CHALLENGE.length} days completed.</div>
+    <div class="plan-progress-track"><div class="plan-progress-fill" style="width:${planPct}%;"></div></div>
+    <div style="display:flex; justify-content:space-between; margin:20px 0 32px;">
+      <div class="meta">${planPct}% complete</div>
+      <button class="btn btn-outline btn-sm" onclick="goChallenge()">Open plan <svg class="btn-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+
+    <h2 class="section-head">Attempt history</h2>
+    <div class="section-sub">Most recent attempts first.</div>
+    <div class="mock-list">
+      ${rows.length ? rows.map(h=>`
+        <div class="mock-row">
+          <div>
+            <h3>${escapeHtml(h.title)}</h3>
+            <div class="meta"><span>${h.mode==='mock'?'Mock test':h.mode==='drill'?'Daily drill':'Practice quiz'}</span><span>${h.correct}/${h.total} correct</span><span>${new Date(h.date).toLocaleDateString()}</span></div>
+          </div>
+          <div class="num" style="font-size:20px; color:${h.accuracy>=70?'var(--good)':h.accuracy>=40?'var(--slate)':'var(--bad)'};">${h.accuracy}%</div>
+        </div>`).join('') : `<div class="empty-state">No attempts yet — take a practice quiz or mock test to start tracking progress.</div>`}
+    </div>
+    <footer class="foot">We Learn It — a focused space to practice and test what you know.</footer>
+  </div>`;
+}
+
+function renderPractice(){
+  return `
+  <div class="shell">
+    <h2 class="section-head" style="margin-top:36px;">Practice by subject</h2>
+    <div class="section-sub">Choose a subject, then a topic, to begin an untimed quiz with explanations after each answer.</div>
+    <div class="subject-grid">
+      ${SUBJECTS.map(s=>`
+        <button class="subject-card" onclick="openSubject('${s.id}')">
+          <span class="icon">${s.icon}</span>
+          <h3>${s.name}</h3>
+          <div class="meta">${s.topics.length} topics</div>
+        </button>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderTopics(){
+  const s = SUBJECTS.find(s=>s.id===STATE.subjectId);
+  if(!s) return renderPractice();
+  return `
+  <div class="shell">
+    <div class="crumb"><button onclick="goPractice()">Practice</button> / ${s.name}</div>
+    <h2 class="section-head" style="margin-top:8px;">${s.icon} ${s.name}</h2>
+    <div class="topic-grid">
+      ${s.topics.map(t=>`
+        <div class="topic-card">
+          <h3>${t.name}</h3>
+          <div class="meta">${t.questions.length} questions · untimed${t.notes ? ' · notes available' : ''}</div>
+          <div class="row">
+            ${t.notes ? `<button class="btn btn-outline btn-sm" onclick="openNotes('${s.id}','${t.id}')">Read notes</button>` : ''}
+            <button class="btn btn-primary btn-sm" onclick="startQuiz('${s.id}','${t.id}')">Start quiz</button>
+          </div>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderNoteBlock(b){
+  if(b.type==='h') return `<h3 class="note-h">${escapeHtml(b.text)}</h3>`;
+  if(b.type==='p') return `<p class="note-p">${escapeHtml(b.text)}</p>`;
+  if(b.type==='ul') return `<ul class="note-ul">${b.items.map(it=>`<li>${escapeHtml(it)}</li>`).join('')}</ul>`;
+  if(b.type==='code') return `<pre class="note-code"><code>${escapeHtml(b.text)}</code></pre>`;
+  return '';
+}
+
+function renderNotes(){
+  const s = SUBJECTS.find(s=>s.id===STATE.subjectId);
+  const t = s && s.topics.find(t=>t.id===STATE.topicId);
+  if(!s || !t || !t.notes) return renderPractice();
+  return `
+  <div class="shell">
+    <div class="crumb"><button onclick="goPractice()">Practice</button> / <button onclick="openSubject('${s.id}')">${s.name}</button> / ${t.name}</div>
+    <div class="notes-page">
+      <div class="notes-head">
+        <h2 class="section-head" style="margin:0;">${t.name}</h2>
+        <button class="btn btn-primary btn-sm" onclick="startQuiz('${s.id}','${t.id}')">Take the quiz <svg class="btn-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="notes-body">
+        ${t.notes.map(renderNoteBlock).join('')}
+      </div>
+      <div class="notes-foot">
+        <button class="btn btn-primary" onclick="startQuiz('${s.id}','${t.id}')">Take the quiz <svg class="btn-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="btn btn-outline" onclick="openSubject('${s.id}')">Back to ${s.name}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderMocks(){
+  return `
+  <div class="shell">
+    <h2 class="section-head" style="margin-top:36px;">Mock tests</h2>
+    <div class="section-sub">Timed, multi-subject sets. The timer runs continuously and auto-submits at zero.</div>
+    <div class="mock-list">
+      ${MOCK_TESTS.map(m=>`
+        <div class="mock-row">
+          <div>
+            <h3>${m.name}</h3>
+            <div class="meta"><span>${m.durationMin} min</span><span>${buildMockQuestions(m).length} questions</span><span>${m.sections.map(sc=>SUBJECTS.find(s=>s.id===sc.subject).name).join(', ')}</span></div>
+          </div>
+          <button class="btn btn-dark" onclick="startMock('${m.id}')">Start test <svg class="btn-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderChallenge(){
+  const progress = loadChallengeProgress();
+  const completedCount = DS_CHALLENGE.filter(d=>progress[d.day] && progress[d.day].completed).length;
+  const pct = Math.round((completedCount/DS_CHALLENGE.length)*100);
+  return `
+  <div class="shell">
+    <h2 class="section-head" style="margin-top:36px;">20-Day Data Science Plan</h2>
+    <div class="section-sub">One focused lesson and a short mock drill each day — work through them in order, or jump around freely.</div>
+
+    <div class="challenge-progress">
+      <div class="cp-bar-track"><div class="cp-bar-fill" style="width:${pct}%"></div></div>
+      <div class="cp-label">${completedCount} of ${DS_CHALLENGE.length} days completed · ${pct}%</div>
+    </div>
+
+    <div class="day-grid">
+      ${DS_CHALLENGE.map(d=>{
+        const p = progress[d.day];
+        const done = p && p.completed;
+        return `
+        <div class="day-card ${done?'day-done':''}">
+          <div class="day-num">Day ${d.day}</div>
+          <h3>${d.title}</h3>
+          <div class="meta">${d.drill.length} question drill${done ? ' · best ' + p.accuracy + '%' : ''}</div>
+          <div class="row">
+            <button class="btn btn-outline btn-sm" onclick="openChallengeDay(${d.day})">Open lesson</button>
+            <button class="btn btn-primary btn-sm" onclick="startDrill(${d.day})">${done?'Retake drill':'Mock drill'}</button>
+          </div>
+          ${done ? '<div class="day-check">✓ Completed</div>' : ''}
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="next-projects">
+      <h3>Project Suggestions</h3>
+      <ul>
+        <li><strong>House price predictor</strong> — linear regression on a cleaned housing dataset.</li>
+        <li><strong>Customer segmentation tool</strong> — k-means clustering on retail or survey data.</li>
+        <li><strong>Loan or churn classifier</strong> — logistic regression vs. decision tree, evaluated.</li>
+      </ul>
+    </div>
+  </div>`;
+}
+
+function renderChallengeDay(){
+  const d = DS_CHALLENGE.find(d=>d.day===STATE.day);
+  if(!d) return renderChallenge();
+  const progress = loadChallengeProgress();
+  const p = progress[d.day];
+  const pageCount = d.pages.length;
+  const pageIdx = Math.min(STATE.notePage||0, pageCount-1);
+  const isLastPage = pageIdx === pageCount-1;
+  const drillBtn = `<button class="btn btn-primary btn-sm" onclick="startDrill(${d.day})">${p&&p.completed?'Retake mock drill':'Start mock drill'} <svg class="btn-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+  return `
+  <div class="shell">
+    <div class="crumb"><button onclick="goChallenge()">20-Day Plan</button> / Day ${d.day}</div>
+    <div class="notes-page">
+      <div class="notes-head">
+        <h2 class="section-head" style="margin:0;">Day ${d.day}: ${d.title}</h2>
+        ${drillBtn}
+      </div>
+      ${d.video ? `
+      <a class="video-resource" href="${d.video.url}" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.4 3.5 12 3.5 12 3.5s-7.4 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c2 .6 9.4.6 9.4.6s7.4 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4L15.8 12Z"/></svg>
+        <span>Watch on YouTube · <strong>${d.video.channel}</strong> has a video on this topic</span>
+        <svg class="video-resource-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>` : ''}
+      <div class="page-indicator">Page ${pageIdx+1} of ${pageCount}</div>
+      <div class="notes-body">
+        ${d.pages[pageIdx].map(renderNoteBlock).join('')}
+      </div>
+      <div class="page-nav">
+        <button class="btn btn-outline btn-sm" onclick="setNotePage(${pageIdx-1})" ${pageIdx===0?'disabled':''}>← Previous page</button>
+        <div class="page-dots">${d.pages.map((_,i)=>`<span class="page-dot ${i===pageIdx?'active':''}"></span>`).join('')}</div>
+        <button class="btn btn-outline btn-sm" onclick="setNotePage(${pageIdx+1})" ${isLastPage?'disabled':''}>Next page <svg class="btn-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="notes-foot">
+        ${isLastPage ? drillBtn : `<button class="btn btn-outline" onclick="setNotePage(${pageIdx+1})">Continue reading <svg class="btn-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`}
+        <button class="btn btn-outline" onclick="goChallenge()">Back to 20-day plan</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderQuiz(){
+  const qs = STATE.questions;
+  const i = STATE.cur;
+  const q = qs[i];
+  const answered = STATE.answers[i];
+  const optionKeys = ['A','B','C','D'];
+
+  const paletteHtml = qs.map((_,idx)=>{
+    let cls = 'qnum';
+    if(STATE.answers[idx]!==undefined) cls += ' answered';
+    if(idx===i) cls += ' current';
+    if(STATE.flagged[idx]) cls += ' flagged';
+    return `<button class="${cls}" onclick="gotoQuestion(${idx})">${idx+1}</button>`;
+  }).join('');
+
+  const answeredCount = Object.keys(STATE.answers).length;
+  const timerHtml = STATE.mode==='mock'
+    ? `<span class="timer" id="timerDisplay">${fmtTime(STATE.remaining)}</span>`
+    : `<span class="timer" style="opacity:.6">untimed</span>`;
+
+  return `
+  <div class="shell">
+    <div class="quiz-wrap">
+      <div class="quiz-head-bar">
+        <div class="quiz-title">${escapeHtml(STATE.title)}${q.sectionLabel ? ' · '+escapeHtml(q.sectionLabel) : ''}</div>
+        ${timerHtml}
+      </div>
+
+      <div class="palette-col">
+        <h4>Question palette</h4>
+        <div class="palette-grid">${paletteHtml}</div>
+        <div class="palette-legend">
+          <div><span class="legend-sw" style="background:var(--slate)"></span>Answered (${answeredCount}/${qs.length})</div>
+          <div><span class="legend-sw" style="background:var(--paper-raised); border:1.5px solid var(--rule)"></span>Not answered</div>
+          <div><span class="legend-sw" style="background:var(--gold-deep)"></span>Flagged for review</div>
+        </div>
+        <button class="btn btn-dark btn-sm" style="margin-top:18px; width:100%; justify-content:center;" onclick="submitQuiz()">Submit ${STATE.mode==='mock'?'test':'quiz'}</button>
+      </div>
+
+      <div class="question-pane">
+        <div class="q-progress">QUESTION ${i+1} OF ${qs.length}</div>
+        <div class="q-text">${escapeHtml(q.q)}</div>
+        <div class="options">
+          ${q.opts.map((opt,oi)=>`
+            <button class="option ${answered===oi?'selected':''}" onclick="selectOption(${i},${oi})">
+              <span class="option-key">${optionKeys[oi]}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>`).join('')}
+        </div>
+        <div class="q-controls">
+          <div class="left-grp">
+            <button class="btn btn-outline btn-sm" onclick="prevQuestion()" ${i===0?'disabled':''}>← Previous</button>
+            <button class="btn btn-outline btn-sm" onclick="nextQuestion()" ${i===qs.length-1?'disabled':''}>Next <svg class="btn-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="right-grp">
+            <button class="btn btn-outline btn-sm" onclick="toggleFlag(${i})">${STATE.flagged[i] ? '★ Flagged' : '☆ Flag for review'}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderResults(){
+  const total = STATE.total, correct = STATE.correct, wrong = STATE.wrong, skipped = STATE.skipped;
+  const acc = STATE.accuracy;
+  // donut geometry
+  const R = 52, C = 2*Math.PI*R;
+  const segs = [
+    {v:correct, color:'var(--good)'},
+    {v:wrong, color:'var(--bad)'},
+    {v:skipped, color:'var(--muted)'}
+  ];
+  let offset = 0;
+  const arcs = segs.map(seg=>{
+    const frac = total ? seg.v/total : 0;
+    const len = frac*C;
+    const dash = `${len} ${C-len}`;
+    const rotate = (offset/C)*360;
+    offset += len;
+    return `<circle cx="70" cy="70" r="${R}" fill="none" stroke="${seg.color}" stroke-width="16" stroke-dasharray="${dash}" stroke-dashoffset="0" transform="rotate(${rotate-90} 70 70)" />`;
+  }).join('');
+
+  const filter = STATE.reviewFilter || 'all';
+  const qs = STATE.questions;
+  const rows = qs.map((q,idx)=>{
+    const ans = STATE.answers[idx];
+    const status = ans===undefined ? 'skip' : (ans===q.a ? 'correct' : 'wrong');
+    return {q,idx,ans,status};
+  }).filter(r=>{
+    if(filter==='all') return true;
+    if(filter==='wrong') return r.status==='wrong';
+    if(filter==='flagged') return !!STATE.flagged[r.idx];
+    return true;
+  });
+
+  const optionKeys = ['A','B','C','D'];
+
+  return `
+  <div class="shell">
+    <section class="results-top">
+      <div class="donut-wrap">
+        <svg width="140" height="140" viewBox="0 0 140 140">
+          <circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--rule)" stroke-width="16"/>
+          ${arcs}
+          <text x="70" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="24" font-weight="600" fill="var(--ink)">${acc}%</text>
+          <text x="70" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="var(--text-dim)">accuracy</text>
+        </svg>
+        <div class="donut-score"><b>${correct}</b> / ${total} correct</div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="legend-sw" style="background:var(--good)"></span>Correct (${correct})</span>
+          <span class="legend-item"><span class="legend-sw" style="background:var(--bad)"></span>Incorrect (${wrong})</span>
+          <span class="legend-item"><span class="legend-sw" style="background:var(--muted)"></span>Skipped (${skipped})</span>
+        </div>
+      </div>
+      <div class="results-meta">
+        <div class="meta-tile"><div class="v">${fmtTime(STATE.timeTakenSec)}</div><div class="l">Time taken</div></div>
+        <div class="meta-tile"><div class="v">${total}</div><div class="l">Total questions</div></div>
+        <div class="meta-tile"><div class="v">${acc}%</div><div class="l">Score</div></div>
+        <div class="results-actions">
+          ${STATE.mode==='drill'
+            ? `<button class="btn btn-primary" onclick="goChallenge()">Back to 20-day plan</button><button class="btn btn-outline" onclick="goHome()">Dashboard</button>`
+            : `<button class="btn btn-primary" onclick="goHome()">Back to dashboard</button><button class="btn btn-outline" onclick="goPractice()">Practice another topic</button>`}
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-head">Review answers</h2>
+    <div class="review-filters">
+      <button class="filter-chip ${filter==='all'?'active':''}" onclick="setReviewFilter('all')">All (${total})</button>
+      <button class="filter-chip ${filter==='wrong'?'active':''}" onclick="setReviewFilter('wrong')">Incorrect (${wrong})</button>
+      <button class="filter-chip ${filter==='flagged'?'active':''}" onclick="setReviewFilter('flagged')">Flagged (${Object.values(STATE.flagged||{}).filter(Boolean).length})</button>
+    </div>
+    ${rows.length===0 ? '<div class="empty-state">Nothing to show for this filter.</div>' : rows.map(r=>`
+      <div class="review-item">
+        <div class="rq">${r.idx+1}. ${escapeHtml(r.q.q)}
+          <span class="review-tag ${r.status==='correct'?'tag-correct':r.status==='wrong'?'tag-wrong':'tag-skip'}">${r.status==='correct'?'Correct':r.status==='wrong'?'Incorrect':'Skipped'}</span>
+        </div>
+        ${r.ans!==undefined ? `<div class="review-ans">Your answer: <b>${optionKeys[r.ans]}. ${escapeHtml(r.q.opts[r.ans])}</b></div>` : `<div class="review-ans">Your answer: <b>— not answered</b></div>`}
+        ${r.status!=='correct' ? `<div class="review-ans">Correct answer: <b>${optionKeys[r.q.a]}. ${escapeHtml(r.q.opts[r.q.a])}</b></div>` : ''}
+        <div class="explain show">${escapeHtml(r.q.ex)}</div>
+      </div>`).join('')}
+  </div>`;
+}
+
+/* ============================= INIT ============================= */
+render();
+</script>
+</body>
+</html>
